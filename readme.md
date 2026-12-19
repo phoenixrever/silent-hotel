@@ -1,238 +1,190 @@
-# 日本温泉酒店项目 Agent Skills 构建指南
+# 日本温泉旅馆官方网站
 
-## 1. 项目目标
+这是一个面向日本本地及海外访客的多语言温泉旅馆展示网站。网站介绍旅馆、温泉、客房、料理、馆内设施和交通信息；住宿预订由外部预订平台完成，本项目不处理订单或支付。
 
-为 Next.js 日本温泉酒店官网建立一套完整的 AI Agent Skills 体系。
+> 网站名称使用“熊谷温泉旅馆”。实际地址、设施、服务、交通及预订信息应以旅馆提供的资料为准；未配置真实信息时，页面不会显示虚构的地址、电话或预订链接。
 
-本项目定位：
+## 网站功能
 
-- 网站类型：日本温泉酒店 / 温泉旅馆官方展示网站。
-- 开发框架：Next.js。
-- 开发语言：TypeScript。
-- 开发工具：VS Code + GitHub Copilot。
-- 主要用户：日本本地用户，同时兼顾海外游客。
-- 网站用途：酒店品牌、温泉、客房、料理、设施、交通等信息展示。
-- 预约方式：跳转到外部预约平台。
-- 不开发：在线预订系统、用户登录、支付、房态管理、订单后台。
+- **日语、英语、简体中文**：日语为默认语言；语言切换会尽量保留当前页面和查询参数。
+- **旅馆介绍页面**：首页、温泉、客房、料理、馆内设施、交通、咨询和隐私政策。
+- **多语言 SEO**：页面标题与描述、规范网址、语言替代链接及 HTML 语言属性。
+- **Sanity 内容管理**：在 `/studio` 管理旅馆信息、各页面内容、新闻和活动。
+- **客户咨询**：多语言表单通过服务端验证后，以邮件发送；使用 Upstash 限流和隐藏字段进行基础垃圾信息防护。
+- **外部预订**：可按语言配置 HTTPS 预订平台链接；不提供站内订房、房态查询或支付功能。
 
-希望 AI 具备以下能力：
+## 语言网址
 
-1. 理解 Next.js 项目开发规范。
-2. 设计符合日本酒店行业特点的官网。
-3. 理解日本温泉旅馆的设计风格和品牌表达。
-4. 编写自然、专业的日语酒店文案。
-5. 检查页面视觉质量、可访问性和代码质量。
-6. 遵循项目规则持续开发，不需要每次重新解释项目背景。
+| 语言 | 首页 | 页面示例 |
+| --- | --- | --- |
+| 日语 | `/` | `/onsen`、`/rooms`、`/inquiry` |
+| English | `/en` | `/en/onsen`、`/en/rooms`、`/en/inquiry` |
+| 简体中文 | `/zh` | `/zh/onsen`、`/zh/rooms`、`/zh/inquiry` |
 
+访问 `/ja/...` 会跳转到相应的日语无前缀网址。
 
----
+## 使用技术
 
-## 2. Skills 体系的组成
+| 用途 | 技术 |
+| --- | --- |
+| Web 框架与路由 | Next.js 16 App Router |
+| 界面 | React 19、TypeScript、原生 CSS |
+| 国际化 | `next-intl` |
+| 内容管理 | Sanity Studio、`next-sanity` |
+| 咨询表单验证 | Zod、Next.js Server Actions |
+| 邮件发送 | Resend |
+| 限流 | Upstash Redis、`@upstash/ratelimit` |
+| 部署 | Vercel |
 
-先区分四种配置：
+项目使用 Server Components 渲染页面；语言选择、移动导航等需要浏览器交互的部分使用 Client Components。
 
-| 类型 | 作用 | 本项目用途 |
-|---|---|---|
-| Skills | 专业能力和任务流程 | 日本酒店设计、日语文案、Next.js 开发 |
-| Instructions | 项目始终遵循的规则 | 技术栈、语言、项目限制 |
-| Agents | 独立的专业工作角色 | 需要独立工作流时再创建 |
-| MCP / Tools | 外部工具和数据访问 | 浏览器、API、数据库等 |
-
-本项目先以 Skills 和 Instructions 为核心，不需要一开始就创建多个 Agent。
-
-### 2.1 Skill 的文件结构
-
-一个 Skill 是一个独立目录，必须包含 `SKILL.md`。
+## 目录结构
 
 ```text
-skill-name/
-├── SKILL.md
-├── references/
-├── scripts/
-└── assets/
+messages/                  日语、英语、简体中文文案
+src/
+  actions/                 咨询表单 Server Action
+  app/
+    (default)/             日语无前缀页面路由
+    en/                    英语页面路由
+    zh/                    简体中文页面路由
+    studio/                Sanity Studio 页面
+  components/              页头、页脚、表单及共享页面组件
+  i18n/                    国际化路由、导航和消息加载
+  lib/                     Sanity 查询、SEO、预订链接和表单验证
+  sanity/                  Sanity 内容模型
+  proxy.ts                 /ja 路径重定向
+public/images/reference/   具备使用许可的参考图片
+sanity.config.ts           Sanity Studio 配置
+docs/website-setup.md      服务配置补充说明
+.env.example               环境变量模板
 ```
 
-- `SKILL.md`：定义技能用途、触发场景、工作流程和质量标准。
-- `references/`：存放详细规范、示例和参考资料。
-- `scripts/`：存放可执行的辅助脚本。
-- `assets/`：存放模板、图片等资源。
+## 本地运行
 
-后三个目录是可选的。
+### 环境要求
 
-### 2.2 本项目的目录策略
+- Node.js **20.9 或更高版本**
+- npm
 
-GitHub Copilot 支持以下项目级 Skill 路径：
+### 安装与启动
 
-- `.github/skills/`
-- `.agents/skills/`
+```bash
+npm ci
+```
 
-Vercel Skills CLI 为 GitHub Copilot 安装时，默认使用 `.agents/skills/`。
-
-本项目采用以下分工：
-
-- 社区安装的 Skill：保留在 `.agents/skills/`。
-- 自己编写的项目 Skill：放在 `.github/skills/`。
-- 项目级 Instructions：放在 `.github/copilot-instructions.md`。
-
-不要把同一个 Skill 复制到两个目录，否则会出现重复维护问题。
-
----
-
-## 3. 第一步：安装社区已有 Skills
-
-原则：通用能力优先使用成熟的社区 Skill，行业专属能力再自己开发。
-
-### 3.1 frontend-design
-
-状态：已经安装。
-
-职责：
-
-- 页面视觉设计。
-- 页面布局和排版。
-- 色彩与字体搭配。
-- 视觉层次。
-- 动画和交互。
-- 避免通用 AI 模板风格。
-
-主要使用场景：
-
-- 首页视觉设计。
-- 温泉、客房、料理等页面设计。
-- 页面整体视觉调整。
-- 组件的视觉实现。
-
-### 3.2 vercel-react-best-practices
-
-来源：
-
-`vercel-labs/agent-skills`
-
-注意：Skill 的目录名是 `react-best-practices`，但它的实际 Skill 名称是 `vercel-react-best-practices`。
-
-安装命令：
+复制环境变量模板为本地配置文件。Windows PowerShell：
 
 ```powershell
-npx skills add vercel-labs/agent-skills --skill vercel-react-best-practices -a github-copilot
+Copy-Item .env.example .env.local
 ```
 
-职责：
+macOS / Linux：
 
-- React 组件性能。
-- Server Components 和 Client Components。
-- 数据获取和异步任务。
-- 避免不必要的请求瀑布。
-- Bundle 大小优化。
-- React 重渲染优化。
-- JavaScript 性能。
-- React / Next.js 性能问题审查。
-
-适用场景：
-
-- 编写 React 组件。
-- 开发 Next.js 页面。
-- 优化数据获取。
-- 检查不必要的 Client Components。
-- 排查页面性能问题。
-
-### 3.3 web-design-guidelines
-
-来源：
-
-`vercel-labs/agent-skills`
-
-安装命令：
-
-```powershell
-npx skills add vercel-labs/agent-skills --skill web-design-guidelines -a github-copilot
+```bash
+cp .env.example .env.local
 ```
 
-职责：
+编辑 `.env.local`，填入需要使用的服务配置，然后启动开发服务器：
 
-- UI 设计规范审查。
-- 响应式布局检查。
-- 无障碍访问检查。
-- 表单和交互检查。
-- 焦点状态检查。
-- 页面导航和用户体验检查。
-- 图片、字体和性能相关规范检查。
-
-主要用途：
-
-完成页面后，对实际代码进行审查，而不是只评价设计方案。
-
-### 3.4 Next.js 官方 Skills
-
-Next.js 官方 Skill 已经调整发布方式。
-
-原来的 `next-best-practices` 不再作为独立 Skill 发布。Next.js 16.3+ 可以通过 `next dev` 生成指向框架内置文档的 `AGENTS.md` 规则。
-
-当前官方 Skills 更偏向具体工作流。
-
-先查看实际列表：
-
-```powershell
-npx skills add vercel/next.js --list
+```bash
+npm run dev
 ```
 
-如果列表中包含 `next-dev-loop`，可以安装：
+打开 <http://localhost:3000>。Sanity Studio 地址为 <http://localhost:3000/studio>。
 
-```powershell
-npx skills add vercel/next.js --skill next-dev-loop -a github-copilot
+本地检查命令：
+
+```bash
+npm run lint
+npm run typecheck
+npm run build
+npm run start
 ```
 
-`next-dev-loop` 主要用于验证 Next.js 项目修改后的实际运行效果。
+`npm run start` 用于启动生产版本，应先运行 `npm run build`。`.env.local` 已被 Git 忽略；不要将真实密钥提交到仓库。
 
-本项目是展示型酒店官网，不需要为了安装数量而安装 Cache Components、Partial Prefetching 等特定功能 Skill。
+## 网页使用说明
 
-### 3.5 安装结果检查
+### 访客浏览
 
-```powershell
-npx skills list
-```
+从首页通过顶部导航进入温泉、客房、料理、馆内设施、交通或咨询页面。使用页头的语言选择器切换日语、英语或简体中文；切换时会尽量保留当前页面和查询参数。
 
-检查安装目录：
+### 预订
 
-```text
-.agents/
-└── skills/
-    ├── vercel-react-best-practices/
-    ├── web-design-guidelines/
-    └── next-dev-loop/
-```
+预订按钮只会前往酒店配置的外部预订平台，不会在本网站完成订房。预订网址可从 Sanity 的酒店信息中设置，也可使用对应语言的环境变量。未配置有效 HTTPS 网址时，网站不会显示虚构的预订链接。
 
-实际安装哪些目录，以 CLI 的安装结果为准。
+### 客户咨询
 
----
+访客可在 `/inquiry`、`/en/inquiry` 或 `/zh/inquiry` 提交咨询。必须先配置隐私政策网址、邮件服务及限流服务；否则表单会保持不可提交。表单数据经服务端校验和限流后通过 Resend 发送至配置的收件邮箱，不写入 Sanity 或应用数据库。
 
-## 4. 第二步：创建三个项目专用 Skills
+### 文案与图片替换
 
-本项目需要自己建立三个核心 Skill：
+尚未由 Sanity 发布内容的页面使用三语消息文件中的通用介绍文案。可编辑 `messages/ja.json`、`messages/en.json`、`messages/zh.json` 的对应字段，或在 Sanity 发布经旅馆确认的内容。地址、电话等资料只会在配置实际值后显示；没有真实预订网址时，预订按钮会隐藏。
 
-| Skill | 解决的问题 |
-|---|---|
-| japanese-ryokan-design | 日本温泉酒店的设计与行业知识 |
-| japanese-hotel-content | 日本酒店行业的日语文案 |
-| nextjs-project-development | Next.js 项目的具体开发规范 |
+`public/images/reference/` 中的本地图片覆盖温泉、客房、料理、庭园、休息空间和旅馆外观。它们用于页面视觉展示，不代表熊谷温泉旅馆的实际设施；替换为本馆实拍后，可在 `src/components/reference-photo.tsx` 中更新路径、尺寸和替代文本。需要署名的图片会显示简短作者、来源及许可链接；CC0 图片不需要署名。CC0 图片来源：[会席料理](https://commons.wikimedia.org/wiki/File:Hyotei_Kaiseki.jpg)、[京都庭园](https://commons.wikimedia.org/wiki/File:Heian-kyo_garden,_Kyoto,_2016.jpg)。
 
-## **5. 常用命令**
+## 使用 Sanity 管理内容
 
-查看已安装的 Skills：
+1. 在 Sanity 创建项目和数据集，并在运行环境中设置项目 ID 与数据集名称。
+2. 打开网站的 `/studio`，通过 Sanity 登录。
+3. 在 **Hotel information** 管理多语言酒店名称、介绍、地址、电话和各语言预订网址。
+4. 在 **Website content** 管理温泉、客房、料理、馆内设施、交通、新闻及活动内容；可设置显示顺序和按语言上传的图片。
+5. 发布前补齐日语、英语和简体中文的必填内容。公共网站只读取已发布且当前语言内容完整的项目，不会用其他语言内容代替缺失翻译。
 
-```
-npx skills list
-```
+员工账号和角色权限在 Sanity 项目或组织设置中管理。草稿及定时发布能力取决于所使用的 Sanity 方案。详细配置见 [`docs/website-setup.md`](docs/website-setup.md)。
 
-查看仓库提供的 Skills：
+## 部署到 Vercel
 
-```
-npx skills add <仓库地址> --list
-```
+### 1. 准备外部服务
 
-安装指定 Skill：
+- **Sanity**：创建项目和数据集；若使用私有数据集，创建只供服务端读取的 API token。
+- **Resend**：配置并验证发件域名，准备发件地址和酒店收件地址。
+- **Upstash**：创建 Redis 数据库并取得 REST URL 与 token。
+- **酒店资料**：确认生产域名、隐私政策网址、各语言外部预订网址及三种语言的网站文案。
 
-```
-npx skills add <仓库地址> --skill <skill-name> -a github-copilot
-```
+上述服务需各自在对应平台创建；Vercel 不会自动替你创建 Sanity、Resend 或 Upstash 资源。
 
-具体 Skill 名称和安装方式以对应仓库当前提供的信息为准。
+### 2. 导入 Vercel 项目
+
+1. 将仓库推送到 GitHub、GitLab 或 Bitbucket。
+2. 在 Vercel 选择 **Add New → Project**，导入此仓库。
+3. 保留 Next.js 默认 Framework Preset 和构建设置。Vercel 会使用仓库中的 `package-lock.json` 安装依赖，并运行 `npm run build`。
+4. 在部署前打开 **Project Settings → Environment Variables**，为需要部署的环境添加下表配置。
+5. 部署完成后，确认首页、三种语言的页面、`/studio` 和咨询表单状态。添加自定义域名后重新部署，并更新正式网址相关配置。
+
+### 3. 环境变量
+
+| 变量 | 用途 | 何时需要 |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | 正式网站的 canonical origin，例如 `https://example.jp` | 正式部署建议设置 |
+| `NEXT_PUBLIC_RESERVATION_URL_JA` | 日语外部预订 HTTPS 网址 | 使用环境变量管理日语预订链接时 |
+| `NEXT_PUBLIC_RESERVATION_URL_EN` | 英语外部预订 HTTPS 网址 | 使用环境变量管理英语预订链接时 |
+| `NEXT_PUBLIC_RESERVATION_URL_ZH` | 简体中文外部预订 HTTPS 网址 | 使用环境变量管理中文预订链接时 |
+| `NEXT_PUBLIC_PRIVACY_POLICY_URL` | 已公开的 HTTPS 隐私政策网址 | 启用咨询表单所必需 |
+| `NEXT_PUBLIC_SANITY_PROJECT_ID` | Sanity 项目 ID | 使用 Sanity CMS 时 |
+| `NEXT_PUBLIC_SANITY_DATASET` | Sanity 数据集名称，通常为 `production` | 使用 Sanity CMS 时 |
+| `SANITY_API_READ_TOKEN` | 私有 Sanity 数据集的服务端读取 token | 仅私有数据集需要 |
+| `RESEND_API_KEY` | Resend API 密钥 | 启用咨询邮件时 |
+| `INQUIRY_FROM_EMAIL` | 已在 Resend 验证的发件地址 | 启用咨询邮件时 |
+| `INQUIRY_TO_EMAIL` | 接收咨询的酒店邮箱 | 启用咨询邮件时 |
+| `UPSTASH_REDIS_REST_URL` | Upstash Redis REST URL | 启用咨询表单限流时 |
+| `UPSTASH_REDIS_REST_TOKEN` | Upstash Redis REST token | 启用咨询表单限流时 |
+
+在 Vercel 的 Production、Preview、Development 环境分别设置需要的值。`NEXT_PUBLIC_` 变量会进入浏览器或构建产物，只能存放公开信息；Sanity token、Resend API key 和 Upstash token 等机密变量不得使用 `NEXT_PUBLIC_` 前缀，也不得提交到 Git。
+
+### 4. 部署后检查
+
+- 在正式域名确认首页及 `/en`、`/zh` 页面正常显示。
+- 检查语言切换、各页面导航、页面标题和 canonical/hreflang 链接。
+- 在 Sanity 确认已发布的三语内容、图片替代文本和外部预订网址。
+- 登录 `/studio`；如 Studio 无法连接 Sanity，请检查 Sanity 项目配置及允许的来源域名。
+- 在配置隐私政策、Resend 和 Upstash 后，使用测试咨询确认邮件送达及限流工作正常。
+- 确认移动端显示正常，并将所有占位内容替换为酒店核实过的资料。
+
+## 范围与限制
+
+- 不包含内部订房、房态管理、用户账号、支付或订单后台。
+- 定时发布能力由 Sanity 方案决定。
+- 没有配置外部服务时，对应功能不会被伪装成已启用状态。
+- 此项目不提供酒店事实；请勿将占位内容当作正式资料发布。

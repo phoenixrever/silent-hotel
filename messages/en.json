@@ -1,0 +1,208 @@
+{
+  "metadata": {
+    "title": "Kumagai Onsen Ryokan | Japanese Hot Spring Inn",
+    "description": "Discover Kumagai Onsen Ryokan, with information about the onsen, guest rooms, dining, facilities and access."
+  },
+  "nav": {
+    "home": "Home",
+    "onsen": "Onsen",
+    "rooms": "Rooms",
+    "cuisine": "Dining",
+    "facilities": "Facilities",
+    "access": "Access",
+    "inquiry": "Contact",
+    "privacy": "Privacy policy"
+  },
+  "header": {
+    "menu": "Menu",
+    "language": "Language",
+    "reservation": "Reservations",
+    "propertyType": "Japanese hot spring inn"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Japanese hot spring inn",
+      "title": "Kumagai Onsen Ryokan",
+      "description": "A secluded journey wrapped in forest light and warm spring water.",
+      "note": "A small fictional inn where bathing, dining and quiet rooms set the pace."
+    },
+    "introduction": {
+      "title": "About the inn",
+      "description": "Kumagai Onsen Ryokan is imagined as a quiet retreat in a mountain valley. Birdsong in the morning, warm light in the evening and the changing shapes of steam define its fictional setting.",
+      "storyTitle": "The heart of a stay",
+      "stories": [
+        {"title":"Begin with the baths","text":"Open-air and indoor baths offer different views and moods through the day."},
+        {"title":"Let the season lead","text":"Seasonal ingredients and local mountain flavors shape a series of composed dishes."},
+        {"title":"Leave room for silence","text":"Rooms face the garden and valley, with space to read, pause and reset."}
+      ]
+    },
+    "seasonal": {
+      "title": "A moment to unwind",
+      "description": "Follow the season, not the clock.",
+      "text": "Spring brings young leaves and mountain greens; summer, rain and cool verandas. Autumn adds woodsmoke and red foliage, while winter leaves snowlight and rising steam.",
+      "meta": "Seasonal garden"
+    },
+    "updates": {
+      "title": "Updates",
+      "description": "The latest news from the inn.",
+      "news": "Announcements",
+      "events": "Events and offers"
+    },
+    "sections": {
+      "onsen": {
+        "title": "Onsen",
+        "description": "Enjoy a quiet pause in the warmth of the onsen.",
+        "link": "Explore the onsen"
+      },
+      "rooms": {
+        "title": "Guest rooms",
+        "description": "Unwind and make time for yourself during your stay.",
+        "link": "Explore the rooms"
+      },
+      "cuisine": {
+        "title": "Dining",
+        "description": "Make dining part of the pleasure of your stay.",
+        "link": "Explore dining"
+      },
+      "facilities": {
+        "title": "Facilities",
+        "description": "Find the information you need for a comfortable stay.",
+        "link": "Explore the facilities"
+      },
+      "access": {
+        "title": "Access",
+        "description": "Plan your journey with the access information for the inn.",
+        "link": "View access information"
+      }
+    },
+    "reservation": {
+      "title": "Reservations",
+      "description": "View accommodation plans and availability on the reservation site."
+    }
+  },
+  "pages": {
+    "onsen": {
+      "title": "Onsen",
+      "description": "A pair of baths shaped by water, forest and changing light.",
+      "features":[
+        {"title":"Forest indoor bath","text":"Hinoki, soft light and the quiet atmosphere of a mountain morning.","meta":"Indoor bath"},
+        {"title":"Valley open-air bath","text":"An open-air bath overlooking deep forest and the valley below.","meta":"Open-air bath"},
+        {"title":"After-bathing lounge","text":"Mountain tea and seasonal fruit mark the pause after a warm soak.","meta":"Lounge"}
+      ]
+    },
+    "rooms": {
+      "title": "Guest rooms",
+      "description": "Rooms that bring the valley view into a quiet interior.",
+      "features":[
+        {"title":"Yamazato room","text":"A calm Japanese-style room of zelkova pillars and softly filtered garden light.","meta":"Japanese-style room"},
+        {"title":"Kayabuki room","text":"A low-ceilinged room with a small hearth inspired by older mountain homes.","meta":"Japanese-style room"},
+        {"title":"Semi-open-air room","text":"A stone-lined bath tucked into a private room for unhurried evenings.","meta":"Room bath"}
+      ]
+    },
+    "cuisine": {
+      "title": "Dining",
+      "description":"Mountain ingredients served in a sequence of seasonal dishes.",
+      "features":[
+        {"title":"Dinner: Kumagai kaiseki","text":"Small appetizers, seasonal plates, a pot dish and a warming final course.","meta":"Dinner"},
+        {"title":"Breakfast: hearth and grill","text":"Rice porridge, mountain vegetables and freshly grilled river fish.","meta":"Breakfast"},
+        {"title":"From mountain and river","text":"The menu follows the day's harvest and the changing season.","meta":"Seasonal ingredients"}
+      ]
+    },
+    "facilities": {
+      "title": "Facilities",
+      "description":"Quiet places to spend time beyond the bath.",
+      "features":[
+        {"title":"Hearth lounge","text":"A shared lounge around a wood fire for reading or a late cup of tea.","meta":"Indoors"},
+        {"title":"After-bath room","text":"Regional tea and fruit provide a pause after bathing.","meta":"Indoors"},
+        {"title":"Small garden","text":"A moss, stone and shrub garden can be explored at a slow pace.","meta":"Garden"}
+      ]
+    },
+    "access": {
+      "title": "Access",
+      "description":"A fictional route to the inn, by rail and mountain road.",
+      "details":[
+        {"label":"Location","text":"Fictional setting: Kumagai Valley Onsen District"},
+        {"label":"By train","text":"About a 20-minute walk from Kumagai Onsen Station through the forest path."},
+        {"label":"By car","text":"Follow Kumagai Valley Road north and the signs at the onsen district entrance."}
+      ]
+    },
+    "inquiry": {
+      "title": "Contact",
+      "description": "Send your question using the form below."
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "description": "How personal information is handled.",
+      "notice": "The privacy policy is being prepared. Inquiries will open after it is published."
+    }
+  },
+  "content": {
+    "empty": "There is no information to display at this time.",
+    "readMore": "Read more",
+    "location": "Location",
+    "telephone": "Telephone"
+  },
+  "inquiry": {
+    "title": "Contact",
+    "description": "Send us your question or request. We will review it and get back to you.",
+    "fields": {
+      "name": "Name",
+      "email": "Email address",
+      "phone": "Telephone (optional)",
+      "category": "Inquiry topic",
+      "message": "Message",
+      "privacy": "I agree to the handling of my personal information",
+      "privacyLink": "Privacy policy",
+      "submit": "Send inquiry",
+      "categoryPlaceholder": "Choose a topic",
+      "categories": {
+        "stay": "Accommodation",
+        "onsen": "Onsen",
+        "access": "Getting here",
+        "other": "Other"
+      }
+    },
+    "status": {
+      "success": "Your inquiry has been received.",
+      "invalid": "Please check the information you entered.",
+      "rateLimited": "You have reached the submission limit. Please try again later.",
+      "unavailable": "The inquiry service is temporarily unavailable. Please try again later.",
+      "privacyUnavailable": "Inquiries will open once the privacy policy is published.",
+      "error": "We could not send your inquiry. Please check your details and try again."
+    },
+    "validation": {
+      "required": "This field is required.",
+      "invalid": "Please review the information entered.",
+      "email": "Enter a valid email address.",
+      "message": "Enter a message of at least 10 characters.",
+      "privacy": "Consent is required to send an inquiry."
+    }
+  },
+  "footer": {
+    "navigationLabel": "Site navigation",
+    "copyright": "© {name}"
+  },
+  "languageNames": {
+    "ja": "日本語",
+    "en": "English",
+    "zh": "简体中文"
+  },
+  "common": {
+    "backToHome": "Back to home",
+    "skipToMain": "Skip to main content",
+    "externalReservation": "You will continue to an external reservation service"
+  },
+  "photos": {
+    "badge": "Illustrative image",
+    "galleryLabel": "Photo gallery",
+    "onsenAlt": "Illustrative image of a snowy outdoor bath",
+    "onsenDetailAlt": "Illustrative image of an open-air bath in a wooded setting",
+    "roomAlt": "Illustrative image of a tatami room",
+    "roomOpenAirAlt": "Illustrative image of a guest-room open-air bath",
+    "cuisineAlt": "Illustrative image of Japanese cuisine",
+    "cuisineDetailAlt": "Illustrative image of a kaiseki meal",
+    "gardenAlt": "Illustrative image of a Japanese garden in spring",
+    "facilityAlt": "Illustrative image of a ryokan lounge",
+    "accessAlt": "Illustrative image of a traditional inn exterior"
+  }
+}

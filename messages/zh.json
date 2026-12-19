@@ -1,0 +1,208 @@
+{
+  "metadata": {
+    "title": "熊谷温泉旅馆｜日本温泉旅馆",
+    "description": "熊谷温泉旅馆信息介绍，涵盖温泉、客房、餐饮、馆内设施与交通指南。"
+  },
+  "nav": {
+    "home": "首页",
+    "onsen": "温泉",
+    "rooms": "客房",
+    "cuisine": "餐饮",
+    "facilities": "馆内设施",
+    "access": "交通指南",
+    "inquiry": "联系我们",
+    "privacy": "隐私政策"
+  },
+  "header": {
+    "menu": "菜单",
+    "language": "语言",
+    "reservation": "预订",
+    "propertyType": "日本温泉旅馆"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "日本温泉旅馆",
+      "title": "熊谷温泉旅馆",
+      "description": "在林间暖光与温泉之间，开启一段安静旅程。",
+      "note": "这是一个虚构旅馆，以温泉、料理与从容客房为旅途中心。"
+    },
+    "introduction": {
+      "title": "旅馆介绍",
+      "description": "熊谷温泉旅馆设定于山谷深处。清晨有鸟鸣，傍晚有灯火与袅袅汤烟，木造建筑与庭院共同构成这座虚构旅馆的静谧日常。",
+      "storyTitle": "停留的中心",
+      "stories": [
+        {"title":"以温泉为起点","text":"室内浴池与露天浴池在不同光线中呈现不同的山谷景致。"},
+        {"title":"让季节入席","text":"山野蔬菜、菌菇与川鱼构成按季变化的料理。"},
+        {"title":"留出静默余地","text":"客房面向庭院与谷地，为阅读、休息和独处保留空间。"}
+      ]
+    },
+    "seasonal": {
+      "title": "自在时光",
+      "description": "不赶时间，顺着季节而行。",
+      "text": "春来嫩叶与山菜，夏有骤雨和凉爽的缘廊；秋为柴火与红叶，冬则是雪光与持续升腾的汤烟。",
+      "meta": "四季庭园"
+    },
+    "updates": {
+      "title": "最新消息",
+      "description": "查看旅馆的最新消息。",
+      "news": "旅馆公告",
+      "events": "活动与相关信息"
+    },
+    "sections": {
+      "onsen": {
+        "title": "温泉",
+        "description": "在温泉暖意中放松身心，享受宁静时刻。",
+        "link": "了解温泉"
+      },
+      "rooms": {
+        "title": "客房",
+        "description": "卸下旅途疲惫，享受自在舒适的住宿时光。",
+        "link": "了解客房"
+      },
+      "cuisine": {
+        "title": "餐饮",
+        "description": "让用餐时光成为旅途中的一份乐趣。",
+        "link": "了解餐饮"
+      },
+      "facilities": {
+        "title": "馆内设施",
+        "description": "为您介绍旅途中可能用到的馆内信息。",
+        "link": "了解馆内设施"
+      },
+      "access": {
+        "title": "交通指南",
+        "description": "查看前往旅馆所需的交通信息。",
+        "link": "查看交通指南"
+      }
+    },
+    "reservation": {
+      "title": "预订",
+      "description": "住宿方案与空房情况可通过预订网站查询。"
+    }
+  },
+  "pages": {
+    "onsen": {
+      "title": "温泉",
+      "description": "由水声、森林与光线塑造的两处浴池。",
+      "features":[
+        {"title":"森林内汤","text":"檜木香气、柔和灯光与山间清晨的静寂。","meta":"内汤"},
+        {"title":"谷地露天汤","text":"面向幽深山谷的露天浴池，可静看林间变化。","meta":"露天汤"},
+        {"title":"汤后休息处","text":"以山麓茶与时令果实为汤后片刻作结。","meta":"休息室"}
+      ]
+    },
+    "rooms": {
+      "title": "客房",
+      "description":"把谷地景致带入安静室内的客房。",
+      "features":[
+        {"title":"山里之室","text":"榉木柱与障子隔出的和室，庭院绿意透过窗格缓缓流入。","meta":"和室"},
+        {"title":"茅葺之室","text":"低矮天井与小型围炉对应的房间，呈现山居往日的静谧。","meta":"和室"},
+        {"title":"半露天之室","text":"石砌浴池置于客房一角，适合放慢晚间步调。","meta":"客房露天浴池"}
+      ]
+    },
+    "cuisine": {
+      "title": "餐饮",
+      "description":"以山野食材，一道一道呈现季节。",
+      "features":[
+        {"title":"晚餐：熊谷会席","text":"从先附、八寸、锅物到炊合与甘味，层层展开季节。","meta":"晚餐"},
+        {"title":"早餐：炉火与烧烤","text":"温泉粥、山野小碟与现烤川鱼构成清晨餐食。","meta":"早餐"},
+        {"title":"山与川的滋味","text":"根据当天收获与季节变化调整菜单。","meta":"时令食材"}
+      ]
+    },
+    "facilities": {
+      "title": "馆内设施",
+      "description":"于温泉之外，也能安静度过的角落。",
+      "features":[
+        {"title":"围炉休息室","text":"围绕柴火围炉的共享空间，适合阅读或饮茶。","meta":"室内"},
+        {"title":"汤后休息处","text":"提供地域茶饮与时令水果，为温泉时光留下余韵。","meta":"室内"},
+        {"title":"静谧庭园","text":"苔藓、石组与低矮灌木构成旅馆后的小庭。","meta":"庭园"}
+      ]
+    },
+    "access": {
+      "title": "交通指南",
+      "description":"虚构旅馆可经铁路与山道抵达。",
+      "details":[
+        {"label":"所在地","text":"架空设定：熊谷谷温泉乡"},
+        {"label":"乘电车","text":"熊谷温泉站出站后沿森林步道步行约20分钟。"},
+        {"label":"自驾","text":"沿熊谷谷县道向北行驶，以温泉乡入口指示牌为标。"}
+      ]
+    },
+    "inquiry": {
+      "title": "联系我们",
+      "description": "请通过下方表单发送您的问题。"
+    },
+    "privacy": {
+      "title": "隐私政策",
+      "description": "关于个人信息处理方式的说明。",
+      "notice": "隐私政策正在准备中。政策发布后将开放咨询服务。"
+    }
+  },
+  "content": {
+    "empty": "暂无可显示的信息。",
+    "readMore": "了解详情",
+    "location": "地址",
+    "telephone": "电话"
+  },
+  "inquiry": {
+    "title": "联系我们",
+    "description": "欢迎发送问题或咨询。我们确认内容后会与您联系。",
+    "fields": {
+      "name": "姓名",
+      "email": "电子邮箱",
+      "phone": "电话号码（选填）",
+      "category": "咨询类别",
+      "message": "咨询内容",
+      "privacy": "我同意个人信息处理方式",
+      "privacyLink": "隐私政策",
+      "submit": "发送咨询",
+      "categoryPlaceholder": "请选择",
+      "categories": {
+        "stay": "住宿相关",
+        "onsen": "温泉相关",
+        "access": "交通相关",
+        "other": "其他"
+      }
+    },
+    "status": {
+      "success": "已收到您的咨询。",
+      "invalid": "请检查您填写的信息。",
+      "rateLimited": "发送次数已达上限，请稍后再试。",
+      "unavailable": "咨询服务暂时无法使用，请稍后再试。",
+      "privacyUnavailable": "隐私政策发布后将开放咨询服务。",
+      "error": "发送失败，请检查填写内容后重试。"
+    },
+    "validation": {
+      "required": "此项为必填内容。",
+      "invalid": "请检查填写的信息。",
+      "email": "请输入有效的电子邮箱地址。",
+      "message": "咨询内容请至少填写10个字符。",
+      "privacy": "发送咨询前请先同意个人信息处理方式。"
+    }
+  },
+  "footer": {
+    "navigationLabel": "网站导航",
+    "copyright": "© {name}"
+  },
+  "languageNames": {
+    "ja": "日本語",
+    "en": "English",
+    "zh": "简体中文"
+  },
+  "common": {
+    "backToHome": "返回首页",
+    "skipToMain": "跳转至正文",
+    "externalReservation": "即将跳转至外部预订平台"
+  },
+  "photos": {
+    "badge": "意境图片",
+    "galleryLabel": "图片展示",
+    "onsenAlt": "雪景露天浴池意境图片",
+    "onsenDetailAlt": "山林间露天浴池意境图片",
+    "roomAlt": "榻榻米客房意境图片",
+    "roomOpenAirAlt": "客房露天浴池意境图片",
+    "cuisineAlt": "日式料理意境图片",
+    "cuisineDetailAlt": "怀石料理意境图片",
+    "gardenAlt": "春日日本庭园意境图片",
+    "facilityAlt": "日式旅馆休息空间意境图片",
+    "accessAlt": "日式木造旅馆外观意境图片"
+  }
+}
