@@ -94,17 +94,17 @@
       "title": "Guest rooms",
       "description": "Rooms that bring the valley view into a quiet interior.",
       "features":[
-        {"title":"Yamazato room","text":"A calm Japanese-style room of zelkova pillars and softly filtered garden light.","meta":"Japanese-style room"},
-        {"title":"Kayabuki room","text":"A low-ceilinged room with a small hearth inspired by older mountain homes.","meta":"Japanese-style room"},
-        {"title":"Semi-open-air room","text":"A stone-lined bath tucked into a private room for unhurried evenings.","meta":"Room bath"}
+        {"title":"Yamazato room","text":"A calm Japanese-style room of zelkova pillars and softly filtered garden light.","meta":"Japanese-style room","specs":[{"label":"Floor area","value":"32 sqm"},{"label":"Capacity","value":"2–4 guests"},{"label":"Beds","value":"4 futon sets"},{"label":"Bath","value":"Indoor bath with washing area"}]},
+        {"title":"Kayabuki room","text":"A low-ceilinged room with a small hearth inspired by older mountain homes.","meta":"Japanese-style room","specs":[{"label":"Floor area","value":"28 sqm"},{"label":"Capacity","value":"2–3 guests"},{"label":"Beds","value":"3 futon sets"},{"label":"Bath","value":"Indoor bath with washing area"}]},
+        {"title":"Semi-open-air room","text":"A stone-lined bath tucked into a private room for unhurried evenings.","meta":"Room bath","specs":[{"label":"Floor area","value":"38 sqm"},{"label":"Capacity","value":"2–4 guests"},{"label":"Beds","value":"4 futon sets"},{"label":"Bath","value":"Private open-air bath"}]}
       ]
     },
     "cuisine": {
       "title": "Dining",
       "description":"Mountain ingredients served in a sequence of seasonal dishes.",
       "features":[
-        {"title":"Dinner: Kumagai kaiseki","text":"Small appetizers, seasonal plates, a pot dish and a warming final course.","meta":"Dinner"},
-        {"title":"Breakfast: hearth and grill","text":"Rice porridge, mountain vegetables and freshly grilled river fish.","meta":"Breakfast"},
+        {"title":"Dinner: Kumagai kaiseki","text":"Small appetizers, seasonal plates, a pot dish and a warming final course.","meta":"Dinner","specs":[{"label":"Service","value":"6:00–8:30 pm"},{"label":"Setting","value":"Private room or dining area"},{"label":"Menu","value":"Appetizers, sashimori, hot pot, grilled dish, simmered dish, rice, soup and dessert"}]},
+        {"title":"Breakfast: hearth and grill","text":"Rice porridge, mountain vegetables and freshly grilled river fish.","meta":"Breakfast","specs":[{"label":"Service","value":"7:30–9:00 am"},{"label":"Setting","value":"Dining area"},{"label":"Menu","value":"Onsen porridge, grilled fish, mountain vegetable dishes, pickles and miso soup"}]},
         {"title":"From mountain and river","text":"The menu follows the day's harvest and the changing season.","meta":"Seasonal ingredients"}
       ]
     },

@@ -8,7 +8,9 @@ import {
 } from "@/components/reference-photo";
 import type { AppLocale } from "@/i18n/routing";
 import { localizedMetadata, openGraphLocale } from "@/lib/metadata";
+import { getReservationUrl } from "@/lib/reservation";
 import { getContentEntries, getSiteSettings } from "@/lib/sanity";
+import { ReservationAction } from "@/components/reservation-action";
 
 const pageSlugs = [
   "onsen",
@@ -28,6 +30,10 @@ type PageFeature = {
   title: string;
   text: string;
   meta: string;
+  specs?: Array<{
+    label: string;
+    value: string;
+  }>;
 };
 
 type AccessDetail = {
@@ -46,7 +52,7 @@ const pagePhotos: Record<PageSlug, ReferencePhotoKind> = {
 const pageGalleries: Record<PageSlug, readonly ReferencePhotoKind[]> = {
   onsen: ["onsenDetail"],
   rooms: [],
-  cuisine: ["cuisineDetail"],
+  cuisine: [],
   facilities: ["facility"],
   access: [],
 };
@@ -79,7 +85,7 @@ export async function ContentPage({ locale, slug }: ContentPageProps) {
   if (!isPageSlug(slug)) return null;
 
   setRequestLocale(locale);
-  const [t, sectionT, entries, settings, homeT, contentT] =
+  const [t, sectionT, entries, settings, homeT, contentT, reservationT] =
     await Promise.all([
       getTranslations(`pages.${slug}`),
       getTranslations(`home.sections.${slug}`),
@@ -87,8 +93,10 @@ export async function ContentPage({ locale, slug }: ContentPageProps) {
       getSiteSettings(locale),
       getTranslations("home.hero"),
       getTranslations("content"),
+      getTranslations("home.reservation"),
     ]);
   const photo = pagePhotos[slug];
+  const reservationUrl = getReservationUrl(locale, settings?.reservationUrl);
 
   return (
     <main id="main" className="content-page">
@@ -126,9 +134,22 @@ export async function ContentPage({ locale, slug }: ContentPageProps) {
             <p className="section-kicker">{locale === "ja" ? "客室の選び方" : t("title")}</p>
             <h2>{locale === "ja" ? "窓辺、灯り、湯の静けさから選ぶ" : t("description")}</h2>
           </div>
+          <nav className="room-index" aria-label={locale === "ja" ? "客室一覧" : locale === "zh" ? "客房列表" : "Room list"}>
+            {((t.raw("features") as PageFeature[] | undefined) ?? []).map((room, index) => (
+              <a key={room.title} href={`#room-${index + 1}`}>
+                <span>{room.meta}</span>
+                <strong>{room.title}</strong>
+                {room.specs?.length ? (
+                  <small>
+                    {room.specs[0]?.value} / {room.specs[1]?.value}
+                  </small>
+                ) : null}
+              </a>
+            ))}
+          </nav>
           <div className="room-list">
             {((t.raw("features") as PageFeature[] | undefined) ?? []).map((room, index) => (
-              <article className="room-row" key={room.title}>
+              <article className="room-row" id={`room-${index + 1}`} key={room.title}>
                 <ReferencePhoto
                   className="room-row-photo"
                   kind={index === 1 ? "roomOpenAir" : "room"}
@@ -138,12 +159,64 @@ export async function ContentPage({ locale, slug }: ContentPageProps) {
                   <p className="room-meta">{room.meta}</p>
                   <h3>{room.title}</h3>
                   <p>{room.text}</p>
-                  {locale === "ja" ? (
+                  {room.specs?.length ? (
                     <dl className="room-facts">
-                      <div><dt>滞在の目安</dt><dd>{index === 1 ? "湯と静けさを長く味わう" : index === 2 ? "自分たちだけの湯時間" : "谷の景色と縁側を楽しむ"}</dd></div>
-                      <div><dt>朝夕</dt><dd>{index === 2 ? "客室湯と朝の内湯" : "館内の湯を朝夕利用"}</dd></div>
+                      {room.specs.map((spec) => (
+                        <div key={spec.label}>
+                          <dt>{spec.label}</dt>
+                          <dd>{spec.value}</dd>
+                        </div>
+                      ))}
                     </dl>
                   ) : null}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      ) : slug === "cuisine" ? (
+        <section className="cuisine-catalog section-shell" aria-label={sectionT("title")}>
+          <div className="cuisine-catalog-heading">
+            <p className="section-kicker">{locale === "ja" ? "お料理のご案内" : t("title")}</p>
+            <h2>{locale === "ja" ? "夕と朝、ふたつの流れ" : t("description")}</h2>
+          </div>
+          <div className="cuisine-list">
+            {((t.raw("features") as PageFeature[] | undefined) ?? []).slice(0, 2).map((meal, index) => (
+              <article className="cuisine-row" key={meal.title}>
+                <div className="cuisine-row-heading">
+                  <ReferencePhoto
+                    className="cuisine-row-photo"
+                    kind={index === 0 ? "cuisine" : "cuisineDetail"}
+                    sizes="(max-width: 640px) 100vw, 28vw"
+                  />
+                  <div>
+                    <p>{meal.meta}</p>
+                    <h3>{meal.title}</h3>
+                  </div>
+                </div>
+                <div className="cuisine-row-body">
+                  <p>{meal.text}</p>
+                  {meal.specs?.length ? (
+                    <dl className="cuisine-facts">
+                      {meal.specs.map((spec) => (
+                        <div key={spec.label}>
+                          <dt>{spec.label}</dt>
+                          <dd>{spec.value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  ) : null}
+                  {index === 0 ? (
+                    <span className="cuisine-price">
+                      {locale === "ja" ? "夕食料金目安" : locale === "zh" ? "晚餐参考价格" : "Dinner reference"}
+                      <strong>{locale === "ja" ? "18,800円／人" : locale === "zh" ? "18,800日元／人" : "JPY 18,800 / person"}</strong>
+                    </span>
+                  ) : (
+                    <span className="cuisine-price">
+                      {locale === "ja" ? "朝食料金目安" : locale === "zh" ? "早餐参考价格" : "Breakfast reference"}
+                      <strong>{locale === "ja" ? "3,800円／人" : locale === "zh" ? "3,800日元／人" : "JPY 3,800 / person"}</strong>
+                    </span>
+                  )}
                 </div>
               </article>
             ))}
@@ -169,6 +242,18 @@ export async function ContentPage({ locale, slug }: ContentPageProps) {
           ))}
         </section>
       )}
+      {(slug === "rooms" || slug === "cuisine") && reservationUrl ? (
+        <section className="reservation-band room-reservation section-shell">
+          <div>
+            <p className="section-kicker">{locale === "ja" ? "宿泊プラン・ご予約" : reservationT("title")}</p>
+            <h2>{locale === "ja"
+              ? slug === "rooms" ? "お部屋と宿泊プランを確認する" : "お料理付きの宿泊プランを確認する"
+              : reservationT("title")}</h2>
+            <p>{reservationT("description")}</p>
+          </div>
+          <ReservationAction href={reservationUrl} />
+        </section>
+      ) : null}
       {locale === "ja" && slug === "rooms" ? (
         <section className="room-service section-shell" aria-label="ご滞在のご案内">
           <div className="room-service-heading">
@@ -191,7 +276,7 @@ export async function ContentPage({ locale, slug }: ContentPageProps) {
           <ReferencePhotoGallery kinds={pageGalleries[slug]} />
         </section>
       ) : null}
-      {locale === "ja" && !["onsen", "rooms"].includes(slug) ? (
+      {locale === "ja" && !["onsen", "rooms", "cuisine"].includes(slug) ? (
         <section className="page-guide section-shell" aria-label={`${t("title")}のご案内`}>
           {((t.raw("guide") as PageFeature[] | undefined) ?? []).map((item) => (
             <article className="guide-row" key={item.title}>
