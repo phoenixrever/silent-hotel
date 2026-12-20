@@ -1,4 +1,5 @@
 import { defineField, defineType } from "sanity";
+import { contentPageSlugs, sitePages } from "@/lib/site-pages";
 
 export const contentEntry = defineType({
   name: "contentEntry",
@@ -11,11 +12,10 @@ export const contentEntry = defineType({
       type: "string",
       options: {
         list: [
-          { title: "Onsen", value: "onsen" },
-          { title: "Guest rooms", value: "rooms" },
-          { title: "Cuisine", value: "cuisine" },
-          { title: "Facilities", value: "facilities" },
-          { title: "Access information", value: "access" },
+          ...contentPageSlugs.map((slug) => ({
+            title: sitePages[slug].categoryTitle,
+            value: slug,
+          })),
           { title: "News", value: "news" },
           { title: "Promotions and events", value: "promotion" },
         ],

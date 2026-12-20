@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getRouteMetadata, RoutedPage } from "@/components/routed-page";
+import { getSitePageStaticParams } from "@/lib/site-pages";
 
 type DefaultPageProps = {
   params: Promise<{ slug?: string[] }>;
@@ -8,16 +9,7 @@ type DefaultPageProps = {
 const defaultLocale = "ja";
 
 export async function generateStaticParams() {
-  return [
-    [],
-    ["onsen"],
-    ["rooms"],
-    ["cuisine"],
-    ["facilities"],
-    ["access"],
-    ["inquiry"],
-    ["privacy"],
-  ].map((slug) => ({ slug }));
+  return getSitePageStaticParams();
 }
 
 export async function generateMetadata({

@@ -5,21 +5,13 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { LanguageSwitcher } from "./language-switcher";
 import { MobileNavigation } from "./mobile-navigation";
 import { ReservationAction } from "./reservation-action";
+import { navigationItems } from "@/lib/site-pages";
 import styles from "./site-header.module.css";
 
 type SiteHeaderProps = {
   brandName: string;
   reservationUrl: string | null;
 };
-
-const navigationItems = [
-  ["onsen", "/onsen"],
-  ["rooms", "/rooms"],
-  ["cuisine", "/cuisine"],
-  ["facilities", "/facilities"],
-  ["access", "/access"],
-  ["inquiry", "/inquiry"],
-] as const;
 
 export function SiteHeader({
   brandName,
@@ -40,7 +32,7 @@ export function SiteHeader({
           className={`${styles.desktopNav} items-center gap-[clamp(0.85rem,1.5vw,1.55rem)] max-[1120px]:gap-[0.8rem]`}
           aria-label={headerT("menu")}
         >
-          {navigationItems.map(([label, href]) => (
+          {navigationItems.map(({ labelKey, href }) => (
             <Link
               href={href}
               key={href}
@@ -49,7 +41,7 @@ export function SiteHeader({
               }`}
               aria-current={pathname === href ? "page" : undefined}
             >
-              {t(label)}
+              {t(labelKey)}
             </Link>
           ))}
         </nav>
@@ -58,14 +50,14 @@ export function SiteHeader({
           <ReservationAction href={reservationUrl} compact />
         </div>
         <MobileNavigation label={headerT("menu")}>
-          {navigationItems.map(([label, href]) => (
+          {navigationItems.map(({ labelKey, href }) => (
             <Link
               href={href}
               key={href}
               className={pathname === href ? "is-active" : undefined}
               aria-current={pathname === href ? "page" : undefined}
             >
-              {t(label)}
+              {t(labelKey)}
             </Link>
           ))}
           <ReservationAction href={reservationUrl} />

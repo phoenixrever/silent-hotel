@@ -49,9 +49,10 @@ src/
     en/                    英语页面路由
     zh/                    简体中文页面路由
     studio/                Sanity Studio 页面
-  components/              页头、页脚、表单及共享页面组件
+  components/              页头、页脚、表单及共享组件
+    pages/                 页面组合与页面专属内容区块
   i18n/                    国际化路由、导航和消息加载
-  lib/                     Sanity 查询、SEO、预订链接和表单验证
+  lib/                     页面注册表、Sanity 查询、SEO、预订链接和表单验证
   sanity/                  Sanity 内容模型
   proxy.ts                 /ja 路径重定向
 public/images/reference/   具备使用许可的参考图片
@@ -59,6 +60,10 @@ sanity.config.ts           Sanity Studio 配置
 docs/website-setup.md      服务配置补充说明
 .env.example               环境变量模板
 ```
+
+### 扩展页面
+
+页面 slug、导航入口、首页页面卡片、主图、图库、Sanity 内容分类和静态路由参数统一由 `src/lib/site-pages.ts` 提供。新增页面时，在这里登记页面配置，并在 `messages/ja.json`、`messages/en.json` 和 `messages/zh.json` 添加对应文案；若页面使用新的专属布局，再在 `src/components/pages/` 新增区块组件并接入 `content-page.tsx`。新增图片时，在 `src/components/reference-photo.tsx` 登记图片信息，并补齐三语图片替代文本。
 
 ## 本地运行
 

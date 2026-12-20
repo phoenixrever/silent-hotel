@@ -5,13 +5,11 @@ import type { AppLocale } from "@/i18n/routing";
 import { getReservationUrl } from "@/lib/reservation";
 import { getContentEntries, getSiteSettings } from "@/lib/sanity";
 import { localizedMetadata, openGraphLocale } from "@/lib/metadata";
-import {
-  ReferencePhoto,
-  type ReferencePhotoKind,
-} from "@/components/reference-photo";
+import { ReferencePhoto } from "@/components/reference-photo";
 import { ReservationAction } from "@/components/reservation-action";
 import { ContentEntries } from "@/components/content-entries";
 import storyStyles from "@/components/stay-stories.module.css";
+import { contentPageItems } from "@/lib/site-pages";
 
 type HomePageProps = {
   locale: AppLocale;
@@ -20,30 +18,6 @@ type HomePageProps = {
 type Story = {
   title: string;
   text: string;
-};
-
-const sections = [
-  "onsen",
-  "rooms",
-  "cuisine",
-  "facilities",
-  "access",
-] as const;
-
-const sectionHrefs = {
-  onsen: "/onsen",
-  rooms: "/rooms",
-  cuisine: "/cuisine",
-  facilities: "/facilities",
-  access: "/access",
-} as const;
-
-const sectionPhotos: Record<(typeof sections)[number], ReferencePhotoKind> = {
-  onsen: "onsen",
-  rooms: "room",
-  cuisine: "cuisine",
-  facilities: "garden",
-  access: "access",
 };
 
 export async function getHomeMetadata(locale: AppLocale): Promise<Metadata> {
@@ -292,18 +266,18 @@ export async function HomePage({ locale }: HomePageProps) {
       ) : null}
 
       <section className="page-index section-shell" aria-label={introT("title")}>
-        {sections.map((key) => (
-          <article className="index-row" key={key}>
+        {contentPageItems.map(({ slug, href, photo }) => (
+          <article className="index-row" key={slug}>
             <ReferencePhoto
               className="index-photo"
-              kind={sectionPhotos[key]}
+              kind={photo}
               sizes="(max-width: 640px) 100vw, 28vw"
             />
             <div className="index-copy">
-              <h2>{sectionT(`${key}.title`)}</h2>
-              <p>{sectionT(`${key}.description`)}</p>
-              <Link className="text-link" href={sectionHrefs[key]}>
-                {sectionT(`${key}.link`)}
+              <h2>{sectionT(`${slug}.title`)}</h2>
+              <p>{sectionT(`${slug}.description`)}</p>
+              <Link className="text-link" href={href}>
+                {sectionT(`${slug}.link`)}
               </Link>
             </div>
           </article>

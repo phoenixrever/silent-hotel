@@ -17,14 +17,7 @@ import {
   PrivacyPage,
   getPrivacyMetadata,
 } from "@/components/pages/privacy-page";
-
-const contentPages = new Set([
-  "onsen",
-  "rooms",
-  "cuisine",
-  "facilities",
-  "access",
-]);
+import { getSitePageDefinition, isContentPageSlug } from "@/lib/site-pages";
 
 export async function getRouteMetadata(
   locale: AppLocale,
@@ -34,9 +27,10 @@ export async function getRouteMetadata(
   if (slug.length !== 1) return {};
 
   const [page] = slug;
-  if (contentPages.has(page)) return getContentPageMetadata(locale, page);
-  if (page === "inquiry") return getInquiryMetadata(locale);
-  if (page === "privacy") return getPrivacyMetadata(locale);
+  if (isContentPageSlug(page)) return getContentPageMetadata(locale, page);
+  const definition = getSitePageDefinition(page);
+  if (definition?.type === "inquiry") return getInquiryMetadata(locale);
+  if (definition?.type === "privacy") return getPrivacyMetadata(locale);
 
   return {};
 }
@@ -52,11 +46,12 @@ export function RoutedPage({
   if (slug.length !== 1) notFound();
 
   const [page] = slug;
-  if (contentPages.has(page)) {
+  if (isContentPageSlug(page)) {
     return <ContentPage locale={locale} slug={page} />;
   }
-  if (page === "inquiry") return <InquiryPage locale={locale} />;
-  if (page === "privacy") return <PrivacyPage locale={locale} />;
+  const definition = getSitePageDefinition(page);
+  if (definition?.type === "inquiry") return <InquiryPage locale={locale} />;
+  if (definition?.type === "privacy") return <PrivacyPage locale={locale} />;
 
   notFound();
 }
