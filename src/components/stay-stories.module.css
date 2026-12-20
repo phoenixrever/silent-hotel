@@ -4,11 +4,4 @@
 
 .story:nth-child(3) {
   background: #eee8dc;
-  transform: rotate(0.35deg);
-}
-
-@media (max-width: 640px) {
-  .story:nth-child(3) {
-    transform: none;
-  }
 }

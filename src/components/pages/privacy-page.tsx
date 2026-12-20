@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { AppLocale } from "@/i18n/routing";
 import { localizedMetadata, openGraphLocale } from "@/lib/metadata";
 import { getPrivacyPolicyUrl } from "@/lib/reservation";
+import { SiteIcon } from "@/components/site-icon";
 
 type PrivacyPageProps = {
   locale: AppLocale;
@@ -42,12 +43,13 @@ export async function PrivacyPage({ locale }: PrivacyPageProps) {
         <p>{t("notice")}</p>
         {privacyPolicyUrl ? (
           <a
-            className="text-link"
+            className="text-link inline-flex items-center gap-1.5"
             href={privacyPolicyUrl}
             target="_blank"
             rel="noopener noreferrer"
           >
             {t("title")}
+            <SiteIcon name="external-link" className="reservation-action__icon" />
           </a>
         ) : null}
       </section>

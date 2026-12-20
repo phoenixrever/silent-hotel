@@ -75,10 +75,6 @@ html[lang="en"] .hero-copy h1 {
   background: var(--paper-deep);
 }
 
-.reference-photo--cuisine .reference-photo__frame {
-  aspect-ratio: 3 / 2;
-}
-
 .reference-photo__image {
   display: block;
   width: 100%;
@@ -109,8 +105,7 @@ html[lang="en"] .hero-copy h1 {
   inset: 0;
 }
 
-.photo-viewer__main,
-.photo-viewer__thumbnail {
+.photo-viewer__main {
   position: relative;
   display: block;
   min-width: 0;
@@ -128,35 +123,161 @@ html[lang="en"] .hero-copy h1 {
   height: 100%;
 }
 
-.photo-viewer--gallery {
+.photo-viewer--carousel {
   display: grid;
   min-width: 0;
-  gap: 0.5rem;
+  gap: 0.65rem;
 }
 
-.photo-viewer--gallery .photo-viewer__main {
+.photo-viewer--carousel .photo-viewer__main {
   width: 100%;
   aspect-ratio: 4 / 3;
 }
 
-.photo-viewer__thumbnails {
+.photo-viewer__main-fade {
+  animation: photoViewerFadeIn 240ms ease;
+}
+
+@keyframes photoViewerFadeIn {
+  from {
+    opacity: 0.72;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.photo-viewer__counter {
+  position: absolute;
+  z-index: 1;
+  right: 0.7rem;
+  bottom: 0.7rem;
+  padding: 0.2rem 0.55rem;
+  background: rgba(37, 43, 39, 0.62);
+  color: var(--paper);
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.photo-viewer__track-wrap {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
   gap: 0.5rem;
+  min-width: 0;
 }
 
-.photo-viewer__thumbnails--1,
-.photo-viewer__thumbnails--2 {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+.photo-viewer__track-arrow {
+  display: grid;
+  place-items: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
 }
 
-.photo-viewer__thumbnail {
-  width: 100%;
+.photo-viewer__track-arrow svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.photo-viewer__track-arrow:hover,
+.photo-viewer__track-arrow:focus-visible {
+  border-color: var(--pine);
+  background: var(--pine-wash);
+  color: var(--pine);
+}
+
+.photo-viewer__track {
+  display: flex;
+  justify-content: safe center;
+  gap: 0.55rem;
+  min-width: 0;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 2px;
+}
+
+.photo-viewer__track-wrap[data-fade-left="true"] .photo-viewer__track {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 28px);
+  mask-image: linear-gradient(to right, transparent, #000 28px);
+}
+
+.photo-viewer__track-wrap[data-fade-right="true"] .photo-viewer__track {
+  -webkit-mask-image: linear-gradient(to left, transparent, #000 28px);
+  mask-image: linear-gradient(to left, transparent, #000 28px);
+}
+
+.photo-viewer__track-wrap[data-fade-left="true"][data-fade-right="true"] .photo-viewer__track {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 28px,
+    #000 calc(100% - 28px),
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 28px,
+    #000 calc(100% - 28px),
+    transparent
+  );
+}
+
+.photo-viewer__track::-webkit-scrollbar {
+  display: none;
+}
+
+.photo-viewer__track-item {
+  position: relative;
+  flex: 0 0 6.75rem;
   aspect-ratio: 4 / 3;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid transparent;
+  background: var(--paper-deep);
+  opacity: 0.64;
+  cursor: pointer;
+  transition: opacity 180ms ease, border-color 180ms ease, transform 180ms ease;
 }
 
-.photo-viewer__main img,
-.photo-viewer__thumbnail img {
+.photo-viewer__track-item img {
+  object-fit: cover;
+}
+
+.photo-viewer__track-item:hover,
+.photo-viewer__track-item:focus-visible {
+  opacity: 0.96;
+}
+
+.photo-viewer__track-item.is-active {
+  opacity: 1;
+  border-color: var(--pine);
+  box-shadow: 0 0 0 1px var(--pine);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-viewer__main-fade {
+    animation: none;
+  }
+
+  .photo-viewer__track {
+    scroll-behavior: auto;
+  }
+}
+
+.photo-viewer__main img {
   object-fit: cover;
   transition: transform 220ms ease;
 }
@@ -185,44 +306,30 @@ html[lang="en"] .hero-copy h1 {
   stroke-width: 1.5;
 }
 
-.photo-viewer__main:hover img,
-.photo-viewer__thumbnail:hover img {
+.photo-viewer__main:hover img {
   transform: scale(1.025);
 }
 
 .photo-viewer__main:hover .photo-viewer__zoom-icon,
-.photo-viewer__thumbnail:hover .photo-viewer__zoom-icon,
-.photo-viewer__main:focus-visible .photo-viewer__zoom-icon,
-.photo-viewer__thumbnail:focus-visible .photo-viewer__zoom-icon {
+.photo-viewer__main:focus-visible .photo-viewer__zoom-icon {
   opacity: 1;
 }
 
-.photo-viewer__main:focus-visible,
-.photo-viewer__thumbnail:focus-visible {
+.photo-viewer__main:focus-visible {
   outline-offset: -4px;
-}
-
-.photo-viewer__remaining {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  background: rgba(37, 43, 39, 0.54);
-  color: var(--paper);
-  font-family: var(--serif);
-  font-size: 1.4rem;
 }
 
 .photo-lightbox {
   position: fixed;
   inset: 0;
-  width: 100vw;
+  width: 100%;
   height: 100dvh;
   max-width: none;
   max-height: none;
   margin: 0;
   padding: 0;
   overflow: hidden;
+  overscroll-behavior: contain;
   border: 0;
   background: transparent;
   color: var(--paper);
@@ -239,7 +346,10 @@ html[lang="en"] .hero-copy h1 {
   gap: 0.75rem;
   width: 100%;
   height: 100%;
-  padding: 3rem clamp(1rem, 5vw, 4rem) 1.25rem;
+  padding: max(3rem, env(safe-area-inset-top))
+    max(clamp(1rem, 5vw, 4rem), env(safe-area-inset-right))
+    max(1.25rem, env(safe-area-inset-bottom))
+    max(clamp(1rem, 5vw, 4rem), env(safe-area-inset-left));
 }
 
 .photo-lightbox__stage {
@@ -258,8 +368,8 @@ html[lang="en"] .hero-copy h1 {
 .photo-lightbox__close {
   position: absolute;
   z-index: 2;
-  top: 0.75rem;
-  right: 0.75rem;
+  top: max(0.75rem, env(safe-area-inset-top));
+  right: max(0.75rem, env(safe-area-inset-right));
   display: grid;
   width: 2.75rem;
   height: 2.75rem;
@@ -283,14 +393,20 @@ html[lang="en"] .hero-copy h1 {
 }
 
 .photo-lightbox__controls button {
+  display: grid;
+  place-items: center;
   width: 2.75rem;
   height: 2.75rem;
+  padding: 0;
   border: 1px solid rgba(242, 239, 230, 0.45);
   background: transparent;
   color: var(--paper);
   cursor: pointer;
-  font-size: 1.8rem;
-  line-height: 1;
+}
+
+.photo-lightbox__controls button svg {
+  width: 1.25rem;
+  height: 1.25rem;
 }
 
 .photo-lightbox__controls span {
@@ -321,7 +437,7 @@ html[lang="en"] .hero-copy h1 {
   grid-template-columns: 0.8fr 1.2fr;
   align-items: start;
   gap: clamp(2rem, 4vw, 3rem);
-  padding: clamp(3rem, 6vw, 5rem) max(1.25rem, calc((100vw - 1240px) / 2));
+  padding: clamp(3rem, 6vw, 5rem) max(3rem, calc((100vw - 1240px) / 2));
   background: var(--paper-deep);
 }
 
@@ -338,7 +454,7 @@ html[lang="en"] .hero-copy h1 {
 .introduction-copy {
   max-width: 38em;
   margin: 2.3rem 0 0;
-  color: #4a504b;
+  color: var(--ink-muted);
   font-size: 1rem;
   line-height: 2.2;
 }
@@ -406,8 +522,8 @@ html[lang="en"] .hero-copy h1 {
   grid-template-columns: 1fr 0.9fr;
   align-items: center;
   gap: clamp(2rem, 5vw, 4rem);
-  padding: clamp(3rem, 6vw, 5rem) max(1.25rem, calc((100vw - 1240px) / 2));
-  background: #deddd2;
+  padding: clamp(3rem, 6vw, 5rem) max(3rem, calc((100vw - 1240px) / 2));
+  background: var(--paper-stone);
 }
 
 .seasonal-art {
@@ -417,7 +533,7 @@ html[lang="en"] .hero-copy h1 {
 .seasonal-copy {
   max-width: 32em;
   margin: 1.5rem 0 0;
-  color: #4a504b;
+  color: var(--ink-muted);
   line-height: 2.1;
 }
 
@@ -469,7 +585,7 @@ html[lang="en"] .hero-copy h1 {
 
 .flow-list p {
   margin: 0;
-  color: #4a504b;
+  color: var(--ink-muted);
   line-height: 2;
 }
 
@@ -525,7 +641,7 @@ html[lang="en"] .hero-copy h1 {
 
 .plan-feature h3 + p {
   margin: 0 0 1.4rem;
-  color: #4a504b;
+  color: var(--ink-muted);
   line-height: 2;
 }
 
@@ -535,7 +651,7 @@ html[lang="en"] .hero-copy h1 {
   align-items: center;
   gap: clamp(2rem, 7vw, 7rem);
   padding: clamp(3rem, 6vw, 5rem) max(3rem, calc((100vw - 1240px) / 2));
-  background: #deddd2;
+  background: var(--paper-stone);
 }
 
 .arrival-section h2 {
@@ -550,7 +666,7 @@ html[lang="en"] .hero-copy h1 {
 .arrival-section h2 + p {
   max-width: 34em;
   margin: 0 0 1.5rem;
-  color: #4a504b;
+  color: var(--ink-muted);
   line-height: 2;
 }
 
@@ -614,24 +730,7 @@ html[lang="en"] .hero-copy h1 {
 
 .update-list h3 + p {
   margin: 0;
-  color: #4a504b;
-}
-
-.preview-entry {
-  align-self: center;
-}
-
-.preview-entry h3 {
-  margin: 0 0 0.8rem;
-  font-family: var(--serif);
-  font-size: 1.65rem;
-  font-weight: 400;
-}
-
-.preview-entry p {
-  max-width: 36em;
-  margin: 0 0 1.6rem;
-  color: #4a504b;
+  color: var(--ink-muted);
 }
 
 .page-index {
@@ -670,7 +769,7 @@ html[lang="en"] .hero-copy h1 {
 .index-row p {
   grid-column: 1;
   margin: 0;
-  color: #4a504b;
+  color: var(--ink-muted);
 }
 
 .index-copy .text-link {

@@ -95,7 +95,9 @@ export function RoomsSection({
             <strong>{room.title}</strong>
             {room.specs?.length ? (
               <small>
-                {room.specs[0]?.value} / {room.specs[1]?.value}
+                {[room.specs[0]?.value, room.specs[1]?.value]
+                  .filter(Boolean)
+                  .join(" / ")}
               </small>
             ) : null}
             <SiteIcon

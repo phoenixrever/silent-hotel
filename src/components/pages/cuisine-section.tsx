@@ -3,6 +3,7 @@ import {
   getReferencePhotoSource,
   type ReferencePhotoKind,
 } from "@/components/reference-photo";
+import { SiteIcon } from "@/components/site-icon";
 import type { AppLocale } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
 import type { PageFeature } from "./content-types";
@@ -54,9 +55,9 @@ function CuisinePhoto({
       <PhotoViewer
         className="cuisine-image-gallery"
         images={images}
-        mode="gallery"
+        mode="carousel"
         badge={cmsImages.length === 0 ? photoT("badge") : undefined}
-        sizes="(max-width: 640px) 100vw, 28vw"
+        sizes="(max-width: 900px) 100vw, 48vw"
       />
     </figure>
   );
@@ -78,40 +79,72 @@ export function CuisineSection({
         <p className="section-kicker">
           {locale === "ja" ? "お料理のご案内" : title}
         </p>
-        <h2>{locale === "ja" ? "夕と朝、ふたつの流れ" : description}</h2>
+        <h2>{locale === "ja" ? "夕と朝、季節の一品" : description}</h2>
       </div>
-      <div className="cuisine-list">
-        {features.map((meal, index) => (
-          <article className="cuisine-row" key={meal.id ?? meal.title}>
-            <div className="cuisine-row-heading">
-              <CuisinePhoto meal={meal} index={index} />
-              <div>
-                {meal.meta ? <p>{meal.meta}</p> : null}
-                <h3>{meal.title}</h3>
-              </div>
-            </div>
-            <div className="cuisine-row-body">
-              <p>{meal.text}</p>
-              {meal.details ? <p>{meal.details}</p> : null}
-              {meal.specs?.length ? (
-                <dl className="cuisine-facts">
-                  {meal.specs.map((spec) => (
-                    <div key={spec.label}>
-                      <dt>{spec.label}</dt>
-                      <dd>{spec.value}</dd>
-                    </div>
-                  ))}
-                </dl>
-              ) : null}
+      {features.length > 1 ? (
+        <nav
+          className="cuisine-index"
+          aria-label={
+            locale === "ja"
+              ? "お料理一覧"
+              : locale === "zh"
+                ? "餐饮列表"
+                : "Dining menu"
+          }
+        >
+          {features.map((meal, index) => (
+            <a key={meal.id ?? meal.title} href={`#cuisine-${index + 1}`}>
+              {meal.meta ? <span>{meal.meta}</span> : null}
+              <strong>{meal.title}</strong>
               {meal.price ? (
-                <span className="cuisine-price">
-                  {meal.priceLabel ? <span>{meal.priceLabel}</span> : null}
-                  <strong>{meal.price}</strong>
-                </span>
+                <small>{meal.price}</small>
+              ) : meal.specs?.[0]?.value ? (
+                <small>{meal.specs[0].value}</small>
               ) : null}
-            </div>
-          </article>
-        ))}
+              <SiteIcon name="chevron-right" className="cuisine-index__icon" />
+            </a>
+          ))}
+        </nav>
+      ) : null}
+      <div className="cuisine-list">
+        {features.map((meal, index) => {
+          const isEditorial = !meal.specs?.length && !meal.price;
+          return (
+            <article
+              className={`cuisine-row${isEditorial ? " cuisine-row--editorial" : ""}`}
+              id={`cuisine-${index + 1}`}
+              key={meal.id ?? meal.title}
+            >
+              <div className="cuisine-row-media">
+                <CuisinePhoto meal={meal} index={index} />
+              </div>
+              <div className="cuisine-row-body">
+                {meal.meta ? (
+                  <p className="cuisine-row-meta">{meal.meta}</p>
+                ) : null}
+                <h3>{meal.title}</h3>
+                <p>{meal.text}</p>
+                {meal.details ? <p>{meal.details}</p> : null}
+                {meal.specs?.length ? (
+                  <dl className="cuisine-facts">
+                    {meal.specs.map((spec) => (
+                      <div key={spec.label}>
+                        <dt>{spec.label}</dt>
+                        <dd>{spec.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                ) : null}
+                {meal.price ? (
+                  <span className="cuisine-price">
+                    {meal.priceLabel ? <span>{meal.priceLabel}</span> : null}
+                    <strong>{meal.price}</strong>
+                  </span>
+                ) : null}
+              </div>
+            </article>
+          );
+        })}
       </div>
     </section>
   );

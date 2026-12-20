@@ -2,93 +2,17 @@ import { useTranslations } from "next-intl";
 import { PhotoViewer } from "@/components/photo-viewer";
 
 const photos = {
-  onsen: {
-    src: "/images/reference/onsen-winter.jpg",
-    attribution: {
-      author: "Syuzo Tsushima",
-      license: "CC BY 2.0",
-      source:
-        "https://commons.wikimedia.org/wiki/File:Winter_open-air_bath_(10722386613).jpg",
-      licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
-    },
-  },
-  room: {
-    src: "/images/reference/room-ryokan.jpg",
-    attribution: {
-      author: "ㇹヮィㇳ",
-      license: "CC BY 2.0",
-      source:
-        "https://commons.wikimedia.org/wiki/File:Interior_of_a_ryokan_room_(2999708441).jpg",
-      licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
-    },
-  },
-  cuisine: {
-    src: "/images/reference/cuisine-kaiseki.jpg",
-    attribution: {
-      author: "663highland",
-      license: "CC BY-SA 3.0",
-      source:
-        "https://commons.wikimedia.org/wiki/File:Kaiseki_Kai_Tsugaru_Owani_Onsen_Aomori_pref_Japan01s.jpg",
-      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
-    },
-  },
-  onsenDetail: {
-    src: "/images/reference/onsen-geto.jpg",
-    attribution: {
-      author: "さかおり",
-      license: "CC BY-SA 4.0",
-      source:
-        "https://commons.wikimedia.org/wiki/File:Geto_Hot_Springs_Motoyu_Me_no_Yu_Open-air_bath.jpg",
-      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
-    },
-  },
-  roomOpenAir: {
-    src: "/images/reference/room-openair.jpg",
-  },
-  cuisineDetail: {
-    src: "/images/reference/cuisine-hyotei.jpg",
-  },
-  cuisineCourse02: {
-    src: "/images/reference/cuisine-course-02.jpg",
-    attribution: {
-      license: "CC BY-SA 3.0",
-      source:
-        "https://commons.wikimedia.org/wiki/File:Jisaku_Kaiseki_Ryori_02.jpg",
-      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
-    },
-  },
-  cuisineCourse04: {
-    src: "/images/reference/cuisine-course-04.jpg",
-    attribution: {
-      license: "CC BY-SA 3.0",
-      source:
-        "https://commons.wikimedia.org/wiki/File:Jisaku_Kaiseki_Ryori_04.jpg",
-      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
-    },
-  },
-  garden: {
-    src: "/images/reference/garden-heian.jpg",
-  },
-  facility: {
-    src: "/images/reference/facility-lobby.jpg",
-    attribution: {
-      author: "Zairon",
-      license: "CC BY-SA 4.0",
-      source:
-        "https://commons.wikimedia.org/wiki/File:Kyoya_Ryokan_Innen_Lobby.jpg",
-      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
-    },
-  },
-  access: {
-    src: "/images/reference/access-ninomiya.jpg",
-    attribution: {
-      author: "Maarten Heerlien",
-      license: "CC BY 2.0",
-      source:
-        "https://commons.wikimedia.org/wiki/File:Exterior_of_Ninomiya_Ryokan_(6454131949).jpg",
-      licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
-    },
-  },
+  onsen: { src: "/images/reference/onsen-winter.jpg" },
+  room: { src: "/images/reference/room-ryokan.jpg" },
+  cuisine: { src: "/images/reference/cuisine-kaiseki.jpg" },
+  onsenDetail: { src: "/images/reference/onsen-geto.jpg" },
+  roomOpenAir: { src: "/images/reference/room-openair.jpg" },
+  cuisineDetail: { src: "/images/reference/cuisine-hyotei.jpg" },
+  cuisineCourse02: { src: "/images/reference/cuisine-course-02.jpg" },
+  cuisineCourse04: { src: "/images/reference/cuisine-course-04.jpg" },
+  garden: { src: "/images/reference/garden-heian.jpg" },
+  facility: { src: "/images/reference/facility-lobby.jpg" },
+  access: { src: "/images/reference/access-ninomiya.jpg" },
 } as const;
 
 export type ReferencePhotoKind = keyof typeof photos;

@@ -52,7 +52,7 @@ export function PageGuideSection({
   items: PageFeature[];
 }) {
   return (
-    <section className="page-guide section-shell" aria-label={`${title}のご案内`}>
+    <section className="page-guide section-shell" aria-label={title}>
       {items.map((item) => (
         <article className="guide-row" key={item.title}>
           <p className="guide-meta">{item.meta}</p>

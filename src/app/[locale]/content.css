@@ -23,7 +23,7 @@
 .page-intro {
   max-width: 34em;
   margin: 1.5rem 0 0;
-  color: #4a504b;
+  color: var(--ink-muted);
   line-height: 2.1;
 }
 
@@ -113,22 +113,26 @@
 .feature-row-copy > p:last-child {
   max-width: 34em;
   margin: 0;
-  color: #4a504b;
+  color: var(--ink-muted);
   line-height: 2;
 }
 
 .cuisine-catalog {
   display: grid;
-  grid-template-columns: 0.28fr 0.72fr;
+  grid-template-columns: 1fr;
   align-items: start;
-  gap: clamp(2rem, 5vw, 5rem);
+  gap: clamp(2rem, 4vw, 3.5rem);
   margin-bottom: clamp(4rem, 8vw, 7rem);
   padding-top: clamp(4rem, 7vw, 6rem);
   border-top: 1px solid var(--line);
 }
 
+.cuisine-catalog-heading {
+  max-width: 42rem;
+}
+
 .cuisine-catalog-heading h2 {
-  max-width: 8em;
+  max-width: 16em;
   margin: 0;
   font-family: var(--serif);
   font-size: clamp(1.8rem, 3vw, 2.5rem);
@@ -137,79 +141,156 @@
   text-wrap: balance;
 }
 
+.cuisine-index {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  scroll-margin-top: calc(88px + 1.5rem);
+}
+
+.cuisine-index a {
+  position: relative;
+  display: grid;
+  min-height: 100px;
+  align-content: center;
+  gap: 0.3rem;
+  padding: 1.1rem 3rem 1.1rem 1.25rem;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.cuisine-index a:hover,
+.cuisine-index a:focus-visible {
+  background: var(--pine-wash);
+  color: var(--pine);
+}
+
+.cuisine-index__icon {
+  position: absolute;
+  top: 50%;
+  right: 1.15rem;
+  width: 1rem;
+  height: 1rem;
+  color: var(--pine);
+  transform: translateY(-50%);
+}
+
+.cuisine-index span {
+  color: var(--cedar);
+  font-size: 0.72rem;
+}
+
+.cuisine-index strong {
+  font-family: var(--serif);
+  font-size: 1.02rem;
+  font-weight: 400;
+}
+
+.cuisine-index small {
+  color: var(--cedar);
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+}
+
 .cuisine-list {
   border-top: 1px solid var(--line);
 }
 
 .cuisine-row {
   display: grid;
-  grid-template-columns: minmax(0, calc(38% - 12px)) minmax(0, calc(62% - 12px));
-  column-gap: 24px;
+  grid-template-columns: minmax(0, 52%) minmax(0, 48%);
+  align-items: stretch;
+  column-gap: 0;
+  gap: 0;
   min-width: 0;
-  padding-bottom: 24px;
+  padding: clamp(2.5rem, 4.5vw, 4rem) 0;
   border-bottom: 1px solid var(--line);
+  scroll-margin-top: calc(88px + 1rem);
 }
 
-.cuisine-row-heading {
-  display: grid;
-  grid-template-rows: auto auto;
-  padding: 2rem;
-  border-right: 1px solid var(--line);
+.cuisine-row-media {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
   background: var(--paper-deep);
 }
 
 .cuisine-row-photo {
   min-width: 0;
+  height: 100%;
+  margin: 0;
 }
 
 .cuisine-image-gallery {
   width: 100%;
+  height: 100%;
+  grid-template-rows: 1fr auto;
+  gap: 0;
 }
 
-.cuisine-row-heading > div {
-  align-self: end;
-  padding-top: 1.25rem;
+.cuisine-image-gallery .photo-viewer__main {
+  min-height: 340px;
+  height: 100%;
+  aspect-ratio: 4 / 3;
 }
 
-.cuisine-row-heading p {
-  margin: 0 0 1.25rem;
-  color: var(--cedar);
-  font-size: 0.72rem;
+.cuisine-image-gallery .photo-viewer__track-wrap {
+  padding: 0.85rem 0.9rem;
+  background: var(--paper-deep);
 }
 
-.cuisine-row-heading h3 {
-  margin: 0;
-  font-family: var(--serif);
-  font-size: clamp(1.35rem, 2.2vw, 1.8rem);
-  font-weight: 400;
-  line-height: 1.5;
+.cuisine-image-gallery .photo-viewer__track-arrow {
+  border-color: rgba(37, 43, 39, 0.14);
 }
 
 .cuisine-row-body {
   display: flex;
   min-width: 0;
   flex-direction: column;
-  padding: 2rem;
+  padding: clamp(2rem, 3.5vw, 3.25rem) clamp(2rem, 3.5vw, 3.5rem);
+  background: var(--paper-deep);
 }
 
-.cuisine-row-body > p {
-  margin: 0 0 1.5rem;
-  color: #4a504b;
+.cuisine-row--editorial .cuisine-row-body {
+  justify-content: center;
+}
+
+.cuisine-row-meta {
+  margin: 0 0 0.75rem;
+  color: var(--cedar);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+}
+
+.cuisine-row-body h3 {
+  margin: 0 0 1.15rem;
+  font-family: var(--serif);
+  font-size: clamp(1.45rem, 2.3vw, 1.95rem);
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.cuisine-row-body > p:not(.cuisine-row-meta) {
+  margin: 0 0 1.35rem;
+  color: var(--ink-muted);
   line-height: 2.1;
 }
 
 .cuisine-facts {
   display: grid;
-  margin: 0;
-  border-top: 1px solid var(--line);
+  margin: 0.5rem 0 0;
+  border-top: 1px solid rgba(37, 43, 39, 0.08);
 }
 
 .cuisine-facts div {
   display: grid;
   grid-template-columns: 5.5rem 1fr;
   gap: 1rem;
-  padding: 0.65rem 0;
-  border-bottom: 1px solid var(--line);
+  padding: 0.7rem 0;
+  border-bottom: 1px solid rgba(37, 43, 39, 0.08);
 }
 
 .cuisine-facts dt {
@@ -229,7 +310,7 @@
   justify-content: space-between;
   gap: 1rem;
   margin-top: auto;
-  padding-top: 1.5rem;
+  padding-top: 1.75rem;
   color: var(--cedar);
   font-size: 0.72rem;
 }
@@ -279,7 +360,7 @@
 .bath-guide-heading h2 + p {
   max-width: 25em;
   margin: 0;
-  color: #4a504b;
+  color: var(--ink-muted);
   line-height: 2.1;
 }
 
@@ -321,7 +402,7 @@
 .bath-row h3 + p {
   max-width: 38em;
   margin: 0;
-  color: #4a504b;
+  color: var(--ink-muted);
   line-height: 2.1;
 }
 
@@ -354,7 +435,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   border-top: 1px solid var(--line);
   border-left: 1px solid var(--line);
-  scroll-margin-top: 1.5rem;
+  scroll-margin-top: calc(88px + 1.5rem);
 }
 
 .room-index a {
@@ -479,7 +560,7 @@
 
 .room-row-copy > p:not(.room-meta) {
   margin: 0;
-  color: #4a504b;
+  color: var(--ink-muted);
   line-height: 2.1;
 }
 
@@ -584,7 +665,7 @@
 }
 
 .room-service-list h3 + div {
-  color: #4a504b;
+  color: var(--ink-muted);
   font-size: 0.88rem;
   line-height: 2;
 }
@@ -622,7 +703,7 @@
 
 .guide-row h2 + p {
   margin: 0;
-  color: #4a504b;
+  color: var(--ink-muted);
   line-height: 2;
 }
 
@@ -720,7 +801,7 @@
 .empty-note {
   max-width: 46em;
   margin: 0;
-  color: #4a504b;
+  color: var(--ink-muted);
   line-height: 2;
   overflow-wrap: anywhere;
 }
@@ -819,7 +900,7 @@
 .form-field input[aria-invalid="true"],
 .form-field select[aria-invalid="true"],
 .form-field textarea[aria-invalid="true"] {
-  border-color: #923d32;
+  border-color: var(--danger-border);
 }
 
 .form-field-checkbox {
@@ -847,7 +928,7 @@
 
 .field-error {
   margin: 0;
-  color: #8a3029;
+  color: var(--danger);
   font-size: 0.84rem;
 }
 
@@ -890,8 +971,8 @@
 .form-status.is-rateLimited,
 .form-status.is-unavailable,
 .form-status.is-error {
-  background: #f1e2dd;
-  color: #742d25;
+  background: var(--danger-wash);
+  color: var(--danger-ink);
 }
 
 .honeypot-field {

@@ -1,12 +1,16 @@
 type SiteIconName =
   | "external-link"
+  | "chevron-left"
   | "chevron-right"
   | "location"
   | "phone"
   | "area"
   | "guests"
   | "bed"
-  | "bath";
+  | "bath"
+  | "steam"
+  | "leaf"
+  | "moon";
 
 type SiteIconProps = {
   name: SiteIconName;
@@ -33,6 +37,7 @@ export function SiteIcon({ name, className }: SiteIconProps) {
           <path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" />
         </>
       ) : null}
+      {name === "chevron-left" ? <path d="m15 18-6-6 6-6" /> : null}
       {name === "chevron-right" ? <path d="m9 18 6-6-6-6" /> : null}
       {name === "location" ? (
         <>
@@ -74,6 +79,23 @@ export function SiteIcon({ name, className }: SiteIconProps) {
           <path d="M3 12h18l-1.5 6h-15L3 12Z" />
           <path d="M6 18v2M18 18v2" />
         </>
+      ) : null}
+      {name === "steam" ? (
+        <>
+          <path d="M8 10c0-1.5 1.2-2.2 1.2-3.5S8 4.5 8 3" />
+          <path d="M12 10c0-1.5 1.2-2.2 1.2-3.5S12 4.5 12 3" />
+          <path d="M16 10c0-1.5 1.2-2.2 1.2-3.5S16 4.5 16 3" />
+          <path d="M4 14h16c0 4-3.6 6-8 6s-8-2-8-6Z" />
+        </>
+      ) : null}
+      {name === "leaf" ? (
+        <>
+          <path d="M5 19c0-7 5-13 14-14-1 9-7 14-14 14Z" />
+          <path d="M5 19 14 10" />
+        </>
+      ) : null}
+      {name === "moon" ? (
+        <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
       ) : null}
     </svg>
   );

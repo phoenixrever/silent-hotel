@@ -10,14 +10,25 @@
   color-scheme: light;
   --paper: #f2efe6;
   --paper-deep: #e8e4d8;
+  --paper-stone: #deddd2;
   --ink: #252b27;
+  --ink-muted: #4a504b;
   --pine: #30463c;
   --pine-wash: #e0e7df;
-  --cedar: #696358;
+  --cedar: #5e584e;
   --stone: #d8d4c9;
+  --danger: #8a3029;
+  --danger-border: #923d32;
+  --danger-wash: #f1e2dd;
+  --danger-ink: #742d25;
   --line: rgba(37, 43, 39, 0.2);
   --serif: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", Georgia, serif;
   --sans: "Yu Gothic", "Hiragino Kaku Gothic ProN", "Noto Sans JP", Arial, sans-serif;
+}
+
+html[lang="zh"] {
+  --serif: "Songti SC", "STSong", "Noto Serif SC", "SimSun", Georgia, serif;
+  --sans: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", Arial, sans-serif;
 }
 
 @theme {
@@ -75,7 +86,7 @@ summary {
 }
 
 #introduction {
-  scroll-margin-top: 1rem;
+  scroll-margin-top: calc(88px + 1.5rem);
 }
 
 :focus-visible {

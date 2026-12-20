@@ -22,8 +22,8 @@ export function SiteHeader({
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-10 border-b border-[var(--line)] bg-paper">
-      <div className="mx-auto flex min-h-[88px] w-[min(1440px,calc(100%_-_6rem))] items-center justify-between gap-6 max-[1120px]:w-[calc(100%_-_3rem)] max-[1120px]:gap-4 max-[640px]:min-h-[76px] max-[640px]:w-[calc(100%_-_2rem)] max-[640px]:gap-2">
+    <header className="sticky top-0 z-10 border-b border-[var(--line)] bg-paper pt-[env(safe-area-inset-top)]">
+      <div className="mx-auto flex min-h-[88px] w-[min(1440px,calc(100%_-_6rem))] items-center justify-between gap-6 pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] max-[1120px]:w-[calc(100%_-_3rem)] max-[1120px]:gap-4 max-[640px]:min-h-[76px] max-[640px]:w-[calc(100%_-_2rem)] max-[640px]:gap-2">
         <Link className="grid shrink-0 gap-px no-underline" href="/">
           <span className="font-serif text-[1.15rem] leading-[1.4] tracking-[0.08em] max-[640px]:max-w-[10rem] max-[640px]:text-[0.98rem]" translate="no">{brandName}</span>
           <span className="text-[0.68rem] tracking-[0.08em] text-cedar max-[640px]:text-[0.62rem]">{headerT("propertyType")}</span>

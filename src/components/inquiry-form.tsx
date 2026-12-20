@@ -36,7 +36,7 @@ export function InquiryForm({ privacyPolicyUrl }: InquiryFormProps) {
     } else if (state.status === "success") {
       formRef.current?.reset();
     }
-  }, [state.status]);
+  }, [state]);
 
   return (
     <form ref={formRef} className="inquiry-form" action={formAction} noValidate>
@@ -90,6 +90,7 @@ export function InquiryForm({ privacyPolicyUrl }: InquiryFormProps) {
           id="phone"
           name="phone"
           type="tel"
+          inputMode="tel"
           maxLength={40}
           autoComplete="tel"
           aria-invalid={Boolean(fieldError("phone"))}

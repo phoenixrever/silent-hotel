@@ -15,7 +15,10 @@ export function OnsenSection({
   features,
 }: OnsenSectionProps) {
   return (
-    <section className="bath-guide section-shell" aria-label={`${title}のご案内`}>
+    <section
+      className="bath-guide section-shell"
+      aria-label={locale === "ja" ? `${title}のご案内` : title}
+    >
       <div className="bath-guide-heading">
         <p className="section-kicker">
           {locale === "ja" ? "湯のご案内" : title}

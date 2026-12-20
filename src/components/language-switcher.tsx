@@ -36,7 +36,7 @@ export function LanguageSwitcher() {
 
   return (
     <label className="language-control">
-      <span className="visually-hidden sr-only">{t("language")}</span>
+      <span className="sr-only">{t("language")}</span>
       <select
         aria-label={t("language")}
         value={locale}

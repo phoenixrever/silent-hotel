@@ -18,8 +18,9 @@ export function InquirySubmitButton({
       className="form-submit"
       type="submit"
       disabled={pending || disabled}
+      aria-busy={pending}
     >
-      {label}
+      {pending ? `${label}…` : label}
     </button>
   );
 }

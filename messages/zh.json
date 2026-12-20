@@ -104,18 +104,18 @@
       "description":"介绍季节会席、早餐，以及以山野食材为灵感设计的示例菜品。",
       "features":[
         {"title":"晚餐：熊谷会席","text":"从时令前菜、八寸到锅物、烤物、炊合、米饭、汤物与甜点，呈现层次丰富的季节菜单。","details":"示例文案：设想将当地特产猪肉与根茎蔬菜搭配，以味噌汤底炖煮。正式发布前，请替换为确认后的产地、季节和烹调方式。","meta":"晚餐","imageKinds":["cuisine","cuisineDetail","cuisineCourse02","cuisineCourse04"],"priceLabel":"晚餐参考价格（示例）","price":"18,800日元／人","specs":[{"label":"供应时间","value":"18:00～20:30"},{"label":"用餐场所","value":"包厢或餐厅"},{"label":"菜式","value":"前菜、八寸、锅物、烤物、炊合、米饭、汤物及甜点"}]},
-        {"title":"早餐：炉火与烧烤","text":"以温泉粥为主，搭配现烤鱼与时令小菜，为清晨带来温暖的一餐。","details":"这份示例早餐由温热的粥、烤鱼和山菜小碟组成。正式发布前，请替换为确认后的菜单和食材。","meta":"早餐","priceLabel":"早餐参考价格（示例）","price":"3,800日元／人","specs":[{"label":"供应时间","value":"7:30～9:00"},{"label":"用餐场所","value":"餐厅"},{"label":"菜式","value":"温泉粥、烤鱼、山菜小菜、腌菜和味噌汤"}]},
-        {"title":"时令一品：猪肉根菜味噌锅（示例）","text":"设想以当地特产猪肉搭配根茎蔬菜，放入味噌汤底慢炖，作为山里风味的示例菜品。","details":"正式发布前，请按实际菜单更新食材产地、供应季节、菜名与做法。","meta":"时令菜品（示例）"}
+        {"title":"早餐：炉火与烧烤","text":"以温泉粥为主，搭配现烤鱼与时令小菜，为清晨带来温暖的一餐。","details":"这份示例早餐由温热的粥、烤鱼和山菜小碟组成。正式发布前，请替换为确认后的菜单和食材。","meta":"早餐","imageKinds":["cuisineDetail","cuisineCourse02","cuisine","cuisineCourse04"],"priceLabel":"早餐参考价格（示例）","price":"3,800日元／人","specs":[{"label":"供应时间","value":"7:30～9:00"},{"label":"用餐场所","value":"餐厅"},{"label":"菜式","value":"温泉粥、烤鱼、山菜小菜、腌菜和味噌汤"}]},
+        {"title":"时令一品：猪肉根菜味噌锅（示例）","text":"设想以当地特产猪肉搭配根茎蔬菜，放入味噌汤底慢炖，作为山里风味的示例菜品。","details":"正式发布前，请按实际菜单更新食材产地、供应季节、菜名与做法。","meta":"时令菜品（示例）","imageKinds":["cuisineCourse04","cuisine","cuisineCourse02","cuisineDetail"]}
       ]
     },
     "facilities": {
       "title": "馆内设施",
       "description":"从泡汤后的休息时光到入睡前的片刻，这里介绍旅途中可以按自己的节奏放松身心的馆内空间。",
       "features":[
-        {"title":"围炉休息室","text":"围坐炉边，听着柴火声品一杯山茶。雨天可以读书，傍晚也适合静静休息。","meta":"室内","imageKind":"facility","imageAlt":"围炉休息室意境图片"},
-        {"title":"汤后休息处","text":"备有冰麦茶、时令水果和简单点心，适合泡汤后补充水分、稍作休息。","meta":"室内","imageKind":"onsenDetail","imageAlt":"汤后休息处意境图片"},
-        {"title":"静谧庭园","text":"苔藓、石景、低矮灌木与竹构成小庭园，可从馆内回廊欣赏，也可悠闲漫步。","meta":"庭园","imageKind":"garden","imageAlt":"庭园意境图片"},
-        {"title":"旅途纪念与商店","text":"备有地方酒、当地点心和旅馆原创的汤后手巾，为旅途挑选一份纪念。","meta":"商店","imageKind":"cuisineDetail","imageAlt":"当地点心与纪念品意境图片"}
+        {"title":"围炉休息室","text":"围坐炉边，听着柴火声品一杯山茶。雨天可以读书，傍晚也适合静静休息。","meta":"室内","imageKind":"facility","imageAlt":"围炉休息室意境图片","specs":[{"label":"开放时间","value":"15:00～22:00 / 7:00～10:00"},{"label":"位置","value":"1层 大堂深处"}]},
+        {"title":"汤后休息处","text":"备有冰麦茶、时令水果和简单点心，适合泡汤后补充水分、稍作休息。","meta":"室内","imageKind":"onsenDetail","imageAlt":"汤后休息处意境图片","specs":[{"label":"开放时间","value":"15:00～23:00 / 6:00～9:30"},{"label":"位置","value":"大浴场入口旁"}]},
+        {"title":"静谧庭园","text":"苔藓、石景、低矮灌木与竹构成小庭园，可从馆内回廊欣赏，也可悠闲漫步。","meta":"庭园","imageKind":"garden","imageAlt":"庭园意境图片","specs":[{"label":"漫步时间","value":"日出～日落"},{"label":"位置","value":"中庭・回廊沿线"}]},
+        {"title":"旅途纪念与商店","text":"备有地方酒、当地点心和旅馆原创的汤后手巾，为旅途挑选一份纪念。","meta":"商店","imageKind":"cuisineDetail","imageAlt":"当地点心与纪念品意境图片","specs":[{"label":"营业时间","value":"8:00～11:00 / 15:00～20:30"},{"label":"位置","value":"1层 前台旁"}]}
       ]
     },
     "access": {

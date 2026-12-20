@@ -53,17 +53,18 @@ export async function getContentPageMetadata(
 
 export async function ContentPage({ locale, slug }: ContentPageProps) {
   setRequestLocale(locale);
+  const page = sitePages[slug];
+  const shouldFetchEntries = page.showEntries || page.layout === "rooms";
   const [t, sectionT, entries, settings, homeT, contentT, reservationT] =
     await Promise.all([
       getTranslations(`pages.${slug}`),
       getTranslations(`home.sections.${slug}`),
-      getContentEntries(slug, locale),
+      shouldFetchEntries ? getContentEntries(slug, locale) : Promise.resolve([]),
       getSiteSettings(locale),
       getTranslations("home.hero"),
       getTranslations("content"),
       getTranslations("home.reservation"),
     ]);
-  const page = sitePages[slug];
   const reservationUrl = getReservationUrl(locale, settings?.reservationUrl);
   const translatedFeatures =
     page.layout === "features"

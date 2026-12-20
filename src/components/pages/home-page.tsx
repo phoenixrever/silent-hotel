@@ -8,8 +8,32 @@ import { localizedMetadata, openGraphLocale } from "@/lib/metadata";
 import { ReferencePhoto } from "@/components/reference-photo";
 import { ReservationAction } from "@/components/reservation-action";
 import { ContentEntries } from "@/components/content-entries";
+import { SiteIcon } from "@/components/site-icon";
 import storyStyles from "@/components/stay-stories.module.css";
 import { contentPageItems } from "@/lib/site-pages";
+
+const storyIcons = ["steam", "leaf", "moon"] as const;
+
+const sampleUpdates = [
+  {
+    date: "2026-10-01",
+    kind: "季節のお知らせ",
+    title: "秋の山菜・きのこ会席をはじめました",
+    text: "谷のきのこ、栗、木の実を使った秋の夕食を提供しています。",
+  },
+  {
+    date: "2026-09-15",
+    kind: "館内案内",
+    title: "貸切風呂「月見の湯」利用案内",
+    text: "庭を望む貸切風呂は、ご到着後に受付へお申し込みください。",
+  },
+  {
+    date: "2026-08-20",
+    kind: "旅のご案内",
+    title: "夏の夕立後の静かな庭散策",
+    text: "雨上がりには苔の香りが高まります。館内では散策のご案内を行っています。",
+  },
+] as const;
 
 type HomePageProps = {
   locale: AppLocale;
@@ -45,6 +69,7 @@ export async function HomePage({ locale }: HomePageProps) {
     reservationT,
     seasonalT,
     updatesT,
+    footerT,
     settings,
     newsEntries,
     promotionEntries,
@@ -55,6 +80,7 @@ export async function HomePage({ locale }: HomePageProps) {
     getTranslations("home.reservation"),
     getTranslations("home.seasonal"),
     getTranslations("home.updates"),
+    getTranslations("footer"),
     getSiteSettings(locale),
     getContentEntries("news", locale),
     getContentEntries("promotion", locale),
@@ -63,6 +89,11 @@ export async function HomePage({ locale }: HomePageProps) {
   const introduction = settings?.introduction ?? introT("description");
   const reservationUrl = getReservationUrl(locale, settings?.reservationUrl);
   const showJapaneseDetails = locale === "ja";
+  const dateFormatter = new Intl.DateTimeFormat(locale, {
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  });
 
   return (
     <main id="main">
@@ -105,30 +136,18 @@ export async function HomePage({ locale }: HomePageProps) {
             <h2>{updatesT("description")}</h2>
           </div>
           <div className="update-list">
-            <article>
-              <time dateTime="2026-10-01">2026.10.01</time>
-              <div>
-                <p className="update-kind">季節のお知らせ</p>
-                <h3>秋の山菜・きのこ会席をはじめました</h3>
-                <p>谷のきのこ、栗、木の実を使った秋の夕食を提供しています。</p>
-              </div>
-            </article>
-            <article>
-              <time dateTime="2026-09-15">2026.09.15</time>
-              <div>
-                <p className="update-kind">館内案内</p>
-                <h3>貸切風呂「月見の湯」利用案内</h3>
-                <p>庭を望む貸切風呂は、ご到着後に受付へお申し込みください。</p>
-              </div>
-            </article>
-            <article>
-              <time dateTime="2026-08-20">2026.08.20</time>
-              <div>
-                <p className="update-kind">旅のご案内</p>
-                <h3>夏の夕立後の静かな庭散策</h3>
-                <p>雨上がりには苔の香りが高まります。館内では散策のご案内を行っています。</p>
-              </div>
-            </article>
+            {sampleUpdates.map((item) => (
+              <article key={item.date}>
+                <time dateTime={item.date}>
+                  {dateFormatter.format(new Date(`${item.date}T00:00:00+09:00`))}
+                </time>
+                <div>
+                  <p className="update-kind">{item.kind}</p>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </div>
+              </article>
+            ))}
           </div>
         </section>
       ) : null}
@@ -149,10 +168,13 @@ export async function HomePage({ locale }: HomePageProps) {
               key={story.title}
             >
               <span
-                className="mb-5 grid h-11 w-11 place-items-center rounded-full border border-[rgba(48,70,60,0.35)] bg-[rgba(242,239,230,0.7)] font-serif text-[1.15rem]"
+                className="mb-5 grid h-11 w-11 place-items-center rounded-full border border-[rgba(48,70,60,0.35)] bg-[rgba(242,239,230,0.7)] text-pine"
                 aria-hidden="true"
               >
-                {["♨", "🍁", "🌿"][index]}
+                <SiteIcon
+                  name={storyIcons[index % storyIcons.length]}
+                  className="h-5 w-5"
+                />
               </span>
               <h3 className="mb-4 font-serif text-[1.35rem] font-normal">{story.title}</h3>
               <p className="m-0 text-[#4a504b] leading-[2]">{story.text}</p>
@@ -163,7 +185,7 @@ export async function HomePage({ locale }: HomePageProps) {
 
       {showJapaneseDetails ? (
         <section className="owner-letter section-shell" aria-labelledby="owner-letter-title">
-          <div className="owner-mark" aria-hidden="true">親</div>
+          <div className="owner-mark" aria-hidden="true">熊</div>
           <div>
             <p className="section-kicker">女将からのご挨拶</p>
             <h2 id="owner-letter-title">旅先で出会う、小さなおいしいを。</h2>
@@ -265,7 +287,10 @@ export async function HomePage({ locale }: HomePageProps) {
         </>
       ) : null}
 
-      <section className="page-index section-shell" aria-label={introT("title")}>
+      <section
+        className="page-index section-shell"
+        aria-label={footerT("navigationLabel")}
+      >
         {contentPageItems.map(({ slug, href, photo }) => (
           <article className="index-row" key={slug}>
             <ReferencePhoto
