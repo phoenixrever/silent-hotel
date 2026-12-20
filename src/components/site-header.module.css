@@ -1,0 +1,23 @@
+.desktopNav {
+  display: none;
+}
+
+.navLink {
+  position: relative;
+}
+
+.activeNavLink::after {
+  position: absolute;
+  right: 0;
+  bottom: 0.35rem;
+  left: 0;
+  height: 2px;
+  background: var(--pine);
+  content: "";
+}
+
+@media (min-width: 901px) {
+  .desktopNav {
+    display: flex;
+  }
+}

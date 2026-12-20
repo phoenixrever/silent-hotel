@@ -1,9 +1,4 @@
 @media (max-width: 1120px) {
-  .header-inner {
-    width: min(100% - 3rem, 1440px);
-    gap: 1rem;
-  }
-
   .room-catalog,
   .cuisine-catalog {
     grid-template-columns: 1fr;
@@ -13,92 +8,19 @@
     max-width: 32rem;
   }
 
-  .desktop-nav {
-    gap: 0.8rem;
-  }
-
-  .desktop-nav a {
-    font-size: 0.78rem;
-  }
-
-  .header-actions {
-    gap: 0.45rem;
-  }
-
   .section-shell {
     width: min(100% - 4rem, 1240px);
+  }
+
+  .introduction,
+  .seasonal-note {
+    width: 100%;
+    padding-right: 2rem;
+    padding-left: 2rem;
   }
 }
 
 @media (max-width: 900px) {
-  .desktop-nav {
-    display: none;
-  }
-
-  .mobile-navigation {
-    position: relative;
-    display: block;
-    order: 3;
-  }
-
-  .mobile-navigation summary {
-    display: grid;
-    width: 46px;
-    height: 46px;
-    place-content: center;
-    gap: 6px;
-    border: 1px solid var(--line);
-    cursor: pointer;
-    list-style: none;
-  }
-
-  .mobile-navigation summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .mobile-navigation summary span {
-    display: block;
-    width: 18px;
-    height: 1px;
-    background: var(--ink);
-  }
-
-  .mobile-navigation nav {
-    position: absolute;
-    top: calc(100% + 0.75rem);
-    right: 0;
-    display: grid;
-    min-width: min(18rem, calc(100vw - 2rem));
-    gap: 0;
-    padding: 0.6rem 1rem;
-    border: 1px solid var(--line);
-    background: var(--paper);
-    box-shadow: 0 12px 30px rgba(37, 43, 39, 0.12);
-  }
-
-  .mobile-navigation nav a {
-    padding: 0.75rem 0;
-    border-bottom: 1px solid var(--line);
-    text-decoration: none;
-  }
-
-  .mobile-navigation nav a.is-active {
-    color: var(--paper);
-    background: var(--pine);
-    margin-right: -0.5rem;
-    margin-left: -0.5rem;
-    padding-right: 0.5rem;
-    padding-left: 0.5rem;
-  }
-
-  .mobile-navigation nav .reservation-action {
-    margin: 0.75rem 0;
-  }
-
-  .header-inner {
-    min-height: 76px;
-  }
-
   .home-hero {
     grid-template-columns: 1fr 0.9fr;
     min-height: 580px;
@@ -117,26 +39,8 @@
     font-size: 14px;
   }
 
-  .header-inner,
   .footer-inner {
     width: calc(100% - 2rem);
-  }
-
-  .header-inner {
-    gap: 0.5rem;
-  }
-
-  .brand-name {
-    max-width: 10rem;
-    font-size: 0.98rem;
-  }
-
-  .brand-kind {
-    font-size: 0.62rem;
-  }
-
-  .header-actions {
-    margin-left: auto;
   }
 
   .language-control select {
@@ -147,10 +51,6 @@
 
   .header-actions .reservation-action {
     display: none;
-  }
-
-  .mobile-navigation {
-    flex: 0 0 auto;
   }
 
   .home-hero {
@@ -191,10 +91,10 @@
   }
 
   .introduction {
+    width: 100%;
     grid-template-columns: 1fr;
     gap: 0.5rem;
-    padding-top: 4.5rem;
-    padding-bottom: 4.5rem;
+    padding: 4rem 1.25rem;
   }
 
   .introduction-copy {
@@ -202,19 +102,9 @@
     line-height: 2;
   }
 
-  .stay-stories,
   .feature-section,
   .access-guide {
     grid-template-columns: 1fr;
-  }
-
-  .stay-stories {
-    gap: 1rem;
-  }
-
-  .stay-story:nth-child(2),
-  .stay-story:nth-child(3) {
-    transform: none;
   }
 
   .owner-letter {
@@ -229,7 +119,6 @@
     font-size: 2.2rem;
   }
 
-  .stay-story,
   .feature-row {
     min-height: 0;
   }
@@ -369,10 +258,10 @@
   }
 
   .seasonal-note {
+    width: 100%;
     grid-template-columns: 1fr;
     gap: 1.5rem;
-    padding-top: 3.5rem;
-    padding-bottom: 3.5rem;
+    padding: 3.5rem 1.25rem;
   }
 
   .seasonal-art {

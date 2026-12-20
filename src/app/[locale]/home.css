@@ -98,21 +98,6 @@ html[lang="en"] .hero-copy h1 {
   line-height: 1.5;
 }
 
-.reference-photo__caption {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 0.65rem;
-  margin-top: 0.5rem;
-  color: var(--cedar);
-  font-size: 0.66rem;
-  line-height: 1.45;
-  overflow-wrap: anywhere;
-}
-
-.reference-photo__caption a {
-  color: var(--pine);
-}
-
 .hero-art {
   align-self: center;
 }
@@ -124,13 +109,14 @@ html[lang="en"] .hero-copy h1 {
 }
 
 .introduction {
+  width: 100%;
+  margin: 0;
   display: grid;
   grid-template-columns: 0.8fr 1.2fr;
   align-items: start;
-  gap: 3rem;
-  padding-top: clamp(6rem, 12vw, 11rem);
-  padding-bottom: clamp(6rem, 12vw, 11rem);
-  border-top: 1px solid var(--line);
+  gap: clamp(2rem, 4vw, 3rem);
+  padding: clamp(4rem, 8vw, 7rem) max(1.25rem, calc((100vw - 1240px) / 2));
+  background: var(--paper-deep);
 }
 
 .section-heading h2 {
@@ -151,65 +137,12 @@ html[lang="en"] .hero-copy h1 {
   line-height: 2.2;
 }
 
-.stay-stories {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.25rem;
-  margin-top: 3.5rem;
-  border: 0;
-}
-
-.stay-story {
-  position: relative;
-  min-height: 210px;
-  padding: clamp(1.7rem, 3vw, 2.7rem);
-  border: 1px solid rgba(48, 70, 60, 0.28);
-  background: linear-gradient(145deg, #f7f4eb 0%, #e6e1d2 100%);
-  overflow: hidden;
-}
-
-.stay-story:nth-child(2) {
-  background: #dedfce;
-  /* transform: translateY(1.5rem) rotate(-0.35deg); */
-}
-
-.stay-story:nth-child(3) {
-  background: #eee8dc;
-  transform: rotate(0.35deg);
-}
-
-.story-icon {
-  display: grid;
-  width: 44px;
-  height: 44px;
-  margin-bottom: 1.2rem;
-  place-items: center;
-  border: 1px solid rgba(48, 70, 60, 0.35);
-  border-radius: 50%;
-  background: rgba(242, 239, 230, 0.7);
-  font-family: var(--serif);
-  font-size: 1.15rem;
-}
-
-.stay-story h3 {
-  margin: 0 0 1rem;
-  font-family: var(--serif);
-  font-size: 1.35rem;
-  font-weight: 400;
-}
-
-.stay-story p {
-  margin: 0;
-  color: #4a504b;
-  line-height: 2;
-}
-
 .owner-letter {
   display: grid;
   grid-template-columns: 8rem 1fr;
   align-items: center;
   gap: clamp(2rem, 5vw, 5rem);
+  margin-top: clamp(2rem, 4vw, 4rem);
   margin-bottom: clamp(5rem, 10vw, 9rem);
   padding: clamp(3rem, 7vw, 5.5rem);
   background: var(--pine);
@@ -261,13 +194,14 @@ html[lang="en"] .hero-copy h1 {
 }
 
 .seasonal-note {
+  width: 100%;
+  margin: 0;
   display: grid;
   grid-template-columns: 1fr 0.9fr;
   align-items: center;
-  gap: 4rem;
-  padding-top: 5rem;
-  padding-bottom: 5rem;
-  border-top: 1px solid var(--line);
+  gap: clamp(2rem, 5vw, 4rem);
+  padding: clamp(4rem, 8vw, 7rem) max(1.25rem, calc((100vw - 1240px) / 2));
+  background: #deddd2;
 }
 
 .seasonal-art {
@@ -295,9 +229,8 @@ html[lang="en"] .hero-copy h1 {
   display: grid;
   grid-template-columns: 0.75fr 1.25fr;
   gap: clamp(2rem, 6vw, 6rem);
-  padding-top: clamp(5rem, 9vw, 8rem);
-  padding-bottom: clamp(5rem, 9vw, 8rem);
-  border-top: 1px solid var(--line);
+  padding-top: clamp(4rem, 8vw, 6.5rem);
+  padding-bottom: clamp(4rem, 8vw, 6.5rem);
 }
 
 .flow-list {
@@ -335,9 +268,7 @@ html[lang="en"] .hero-copy h1 {
 }
 
 .stay-plans {
-  padding-top: clamp(5rem, 9vw, 8rem);
-  padding-bottom: clamp(5rem, 9vw, 8rem);
-  border-top: 1px solid var(--line);
+  padding-bottom: clamp(4rem, 8vw, 6.5rem);
 }
 
 .stay-plans > .section-heading {

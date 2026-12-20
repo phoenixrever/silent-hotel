@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type MouseEvent, type ReactNode } from "react";
 import { usePathname } from "@/i18n/navigation";
+import styles from "./mobile-navigation.module.css";
 
 type MobileNavigationProps = {
   label: string;
@@ -27,7 +28,7 @@ export function MobileNavigation({
 
   return (
     <details
-      className="mobile-navigation relative"
+      className={`${styles.mobileNavigation} relative order-3 max-[640px]:flex-none`}
       ref={detailsRef}
       onClick={closeAfterNavigation}
     >

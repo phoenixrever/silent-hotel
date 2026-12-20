@@ -11,6 +11,7 @@ import {
 } from "@/components/reference-photo";
 import { ReservationAction } from "@/components/reservation-action";
 import { ContentEntries } from "@/components/content-entries";
+import storyStyles from "@/components/stay-stories.module.css";
 
 type HomePageProps = {
   locale: AppLocale;
@@ -164,14 +165,23 @@ export async function HomePage({ locale }: HomePageProps) {
           <h2>{introT("title")}</h2>
         </div>
         <p className="introduction-copy">{introduction}</p>
-        <div className="stay-stories" aria-label={introT("storyTitle")}>
+        <div
+          className="col-span-full grid grid-cols-[repeat(3,minmax(0,1fr))] gap-5 mt-14 max-[640px]:grid-cols-1 max-[640px]:gap-4 max-[640px]:mt-8"
+          aria-label={introT("storyTitle")}
+        >
           {(introT.raw("stories") as Story[]).map((story, index) => (
-            <article className="stay-story" key={story.title}>
-              <span className="story-icon" aria-hidden="true">
+            <article
+              className={`${storyStyles.story} relative min-h-[210px] overflow-hidden border border-[rgba(48,70,60,0.28)] bg-[linear-gradient(145deg,#f7f4eb_0%,#e6e1d2_100%)] p-[clamp(1.7rem,3vw,2.7rem)] max-[640px]:min-h-0`}
+              key={story.title}
+            >
+              <span
+                className="mb-5 grid h-11 w-11 place-items-center rounded-full border border-[rgba(48,70,60,0.35)] bg-[rgba(242,239,230,0.7)] font-serif text-[1.15rem]"
+                aria-hidden="true"
+              >
                 {["♨", "🍁", "🌿"][index]}
               </span>
-              <h3>{story.title}</h3>
-              <p>{story.text}</p>
+              <h3 className="mb-4 font-serif text-[1.35rem] font-normal">{story.title}</h3>
+              <p className="m-0 text-[#4a504b] leading-[2]">{story.text}</p>
             </article>
           ))}
         </div>

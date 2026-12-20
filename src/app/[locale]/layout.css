@@ -1,79 +1,7 @@
-.site-header {
-  position: relative;
-  z-index: 10;
-  background: var(--paper);
-  border-bottom: 1px solid var(--line);
-}
-
-.header-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  width: min(100% - 6rem, 1440px);
-  min-height: 88px;
-  margin: 0 auto;
-}
-
-.brand-link {
-  display: grid;
-  flex: 0 0 auto;
-  gap: 0.06rem;
-  text-decoration: none;
-}
-
-.brand-name {
-  font-family: var(--serif);
-  font-size: 1.15rem;
-  letter-spacing: 0.08em;
-  line-height: 1.4;
-}
-
-.brand-kind {
-  color: var(--cedar);
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-}
-
-.desktop-nav,
-.header-actions {
-  display: flex;
-  align-items: center;
-}
-
-.desktop-nav {
-  gap: clamp(0.85rem, 1.5vw, 1.55rem);
-}
-
-.desktop-nav a,
 .footer-nav a {
   font-size: 0.83rem;
   text-decoration: none;
   white-space: nowrap;
-}
-
-.desktop-nav a {
-  position: relative;
-  padding: 0.8rem 0;
-}
-
-.desktop-nav a.is-active {
-  color: var(--pine);
-  font-weight: 700;
-}
-
-.desktop-nav a.is-active::after {
-  position: absolute;
-  right: 0;
-  bottom: 0.35rem;
-  left: 0;
-  height: 2px;
-  background: var(--pine);
-  content: "";
-}
-
-.header-actions {
-  gap: 0.9rem;
 }
 
 .language-control select {
@@ -84,34 +12,5 @@
   color: var(--ink);
   cursor: pointer;
   font-size: 0.8rem;
-}
-
-.reservation-action {
-  display: inline-flex;
-  min-height: 48px;
-  align-items: center;
-  justify-content: center;
-  padding: 0.68rem 1.35rem;
-  border: 1px solid var(--pine);
-  background: var(--pine);
-  color: var(--paper);
-  font-size: 0.86rem;
-  text-decoration: none;
-  transition: background-color 160ms ease, color 160ms ease;
-}
-
-.reservation-action:hover {
-  background: transparent;
-  color: var(--pine);
-}
-
-.reservation-action.is-compact {
-  min-height: 40px;
-  padding: 0.4rem 0.9rem;
-  font-size: 0.78rem;
-}
-
-.mobile-navigation {
-  display: none;
 }
 
