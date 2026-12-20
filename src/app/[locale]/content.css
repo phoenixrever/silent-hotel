@@ -377,7 +377,7 @@
   overflow: visible;
   border-bottom: 1px solid var(--line);
   padding-bottom: clamp(2.5rem, 5vw, 5rem);
-  scroll-margin-top: 1.5rem;
+  scroll-margin-top: calc(88px + 1rem);
 }
 
 .room-row-photo {
@@ -456,8 +456,18 @@
 }
 
 .room-facts dt {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
   color: var(--cedar);
   font-size: 0.72rem;
+}
+
+.room-fact__icon {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+  color: var(--pine);
 }
 
 .room-facts dd {

@@ -12,6 +12,33 @@ type RoomsSectionProps = {
   features: PageFeature[];
 };
 
+type RoomFactIconName = "area" | "guests" | "bed" | "bath";
+
+const roomFactIconTerms: Array<{
+  terms: string[];
+  icon: RoomFactIconName;
+}> = [
+  { terms: ["広さ", "面積", "floor area", "area", "size", "面积"], icon: "area" },
+  {
+    terms: ["定員", "人数", "capacity", "occupancy", "guest"],
+    icon: "guests",
+  },
+  {
+    terms: ["ベッド", "布団", "寝具", "床型", "床铺", "bed"],
+    icon: "bed",
+  },
+  { terms: ["浴室", "風呂", "bath", "浴池"], icon: "bath" },
+];
+
+function getRoomFactIcon(label: string): RoomFactIconName | null {
+  const normalizedLabel = label.trim().toLowerCase();
+  return (
+    roomFactIconTerms.find(({ terms }) =>
+      terms.some((term) => normalizedLabel.includes(term.toLowerCase())),
+    )?.icon ?? null
+  );
+}
+
 function RoomPhoto({ room, index }: { room: PageFeature; index: number }) {
   const sizes = "(max-width: 640px) 100vw, 44vw";
 
@@ -93,12 +120,24 @@ export function RoomsSection({
               {room.details ? <p>{room.details}</p> : null}
               {room.specs?.length ? (
                 <dl className="room-facts">
-                  {room.specs.map((spec) => (
-                    <div key={spec.label}>
-                      <dt>{spec.label}</dt>
-                      <dd>{spec.value}</dd>
-                    </div>
-                  ))}
+                  {room.specs.map((spec) => {
+                    const icon = getRoomFactIcon(spec.label);
+
+                    return (
+                      <div key={spec.label}>
+                        <dt>
+                          {icon ? (
+                            <SiteIcon
+                              name={icon}
+                              className="room-fact__icon"
+                            />
+                          ) : null}
+                          {spec.label}
+                        </dt>
+                        <dd>{spec.value}</dd>
+                      </div>
+                    );
+                  })}
                 </dl>
               ) : null}
               {room.price ? (
