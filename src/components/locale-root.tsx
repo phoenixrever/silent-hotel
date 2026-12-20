@@ -44,7 +44,10 @@ export async function LocaleRoot({
     <html lang={locale}>
       <body>
         <NextIntlClientProvider locale={locale} messages={messages}>
-          <a className="skip-link" href="#main">
+          <a
+            className="skip-link fixed top-3 left-3 z-20 bg-ink px-[1rem] py-[0.65rem] text-paper no-underline"
+            href="#main"
+          >
             {commonT("skipToMain")}
           </a>
           <SiteHeader brandName={brandName} reservationUrl={reservationUrl} />

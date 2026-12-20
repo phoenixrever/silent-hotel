@@ -1,0 +1,507 @@
+@media (max-width: 1120px) {
+  .header-inner {
+    width: min(100% - 3rem, 1440px);
+    gap: 1rem;
+  }
+
+  .room-catalog,
+  .cuisine-catalog {
+    grid-template-columns: 1fr;
+  }
+
+  .room-catalog-heading {
+    max-width: 32rem;
+  }
+
+  .desktop-nav {
+    gap: 0.8rem;
+  }
+
+  .desktop-nav a {
+    font-size: 0.78rem;
+  }
+
+  .header-actions {
+    gap: 0.45rem;
+  }
+
+  .section-shell {
+    width: min(100% - 4rem, 1240px);
+  }
+}
+
+@media (max-width: 900px) {
+  .desktop-nav {
+    display: none;
+  }
+
+  .mobile-navigation {
+    position: relative;
+    display: block;
+    order: 3;
+  }
+
+  .mobile-navigation summary {
+    display: grid;
+    width: 46px;
+    height: 46px;
+    place-content: center;
+    gap: 6px;
+    border: 1px solid var(--line);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .mobile-navigation summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .mobile-navigation summary span {
+    display: block;
+    width: 18px;
+    height: 1px;
+    background: var(--ink);
+  }
+
+  .mobile-navigation nav {
+    position: absolute;
+    top: calc(100% + 0.75rem);
+    right: 0;
+    display: grid;
+    min-width: min(18rem, calc(100vw - 2rem));
+    gap: 0;
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    box-shadow: 0 12px 30px rgba(37, 43, 39, 0.12);
+  }
+
+  .mobile-navigation nav a {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+  }
+
+  .mobile-navigation nav a.is-active {
+    color: var(--paper);
+    background: var(--pine);
+    margin-right: -0.5rem;
+    margin-left: -0.5rem;
+    padding-right: 0.5rem;
+    padding-left: 0.5rem;
+  }
+
+  .mobile-navigation nav .reservation-action {
+    margin: 0.75rem 0;
+  }
+
+  .header-inner {
+    min-height: 76px;
+  }
+
+  .home-hero {
+    grid-template-columns: 1fr 0.9fr;
+    min-height: 580px;
+    gap: 2rem;
+    padding-right: 2rem;
+    padding-left: 2rem;
+  }
+
+  .hero-art {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: 14px;
+  }
+
+  .header-inner,
+  .footer-inner {
+    width: calc(100% - 2rem);
+  }
+
+  .header-inner {
+    gap: 0.5rem;
+  }
+
+  .brand-name {
+    max-width: 10rem;
+    font-size: 0.98rem;
+  }
+
+  .brand-kind {
+    font-size: 0.62rem;
+  }
+
+  .header-actions {
+    margin-left: auto;
+  }
+
+  .language-control select {
+    max-width: 5.2rem;
+    padding-right: 0.5rem;
+    font-size: 0.73rem;
+  }
+
+  .header-actions .reservation-action {
+    display: none;
+  }
+
+  .mobile-navigation {
+    flex: 0 0 auto;
+  }
+
+  .home-hero {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    min-height: 0;
+    padding: 4rem 1.25rem 3rem;
+  }
+
+  .hero-copy {
+    padding: 0;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(2.3rem, 8.5vw, 3rem);
+  }
+
+  html[lang="en"] .hero-copy h1 {
+    font-size: clamp(1.9rem, 8vw, 2.5rem);
+    line-height: 1.3;
+  }
+
+  .hero-description {
+    margin-top: 1.15rem;
+    font-size: 1.24rem;
+  }
+
+  .hero-note {
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-art {
+    min-height: 0;
+  }
+
+  .section-shell {
+    width: calc(100% - 2.5rem);
+  }
+
+  .introduction {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
+  }
+
+  .introduction-copy {
+    margin-top: 1rem;
+    line-height: 2;
+  }
+
+  .stay-stories,
+  .feature-section,
+  .access-guide {
+    grid-template-columns: 1fr;
+  }
+
+  .stay-stories {
+    gap: 1rem;
+  }
+
+  .stay-story:nth-child(2),
+  .stay-story:nth-child(3) {
+    transform: none;
+  }
+
+  .owner-letter {
+    grid-template-columns: 1fr;
+    margin-bottom: 4.5rem;
+    padding: 2.5rem 1.25rem;
+  }
+
+  .owner-mark {
+    width: 5.5rem;
+    height: 5.5rem;
+    font-size: 2.2rem;
+  }
+
+  .stay-story,
+  .feature-row {
+    min-height: 0;
+  }
+
+  .feature-meta {
+    margin-bottom: 2.5rem;
+  }
+
+  .stay-flow {
+    grid-template-columns: 1fr;
+  }
+
+  .flow-list li {
+    grid-template-columns: 4.5rem 1fr;
+  }
+
+  .plan-grid,
+  .arrival-section {
+    grid-template-columns: 1fr;
+  }
+
+  .plan-feature {
+    grid-template-columns: 1fr;
+  }
+
+  .plan-feature .reference-photo__frame {
+    min-height: 220px;
+  }
+
+  .arrival-section {
+    gap: 2rem;
+    padding: 3.5rem 1.25rem;
+  }
+
+  .page-guide {
+    grid-template-columns: 1fr;
+  }
+
+  .bath-guide {
+    grid-template-columns: 1fr;
+  }
+
+  .bath-guide-heading {
+    position: static;
+  }
+
+  .bath-row {
+    grid-template-columns: 3.5rem 1fr;
+  }
+
+  .room-catalog,
+  .room-service {
+    grid-template-columns: 1fr;
+  }
+
+  .room-index {
+    grid-template-columns: 1fr;
+  }
+
+  .room-index a {
+    min-height: 76px;
+  }
+
+  .room-catalog-heading,
+  .room-service-heading {
+    position: static;
+  }
+
+  .room-row,
+  .room-row:nth-child(even) {
+    grid-template-columns: 1fr;
+    column-gap: 0;
+  }
+
+  .room-row:nth-child(even) .room-row-photo {
+    order: 0;
+  }
+
+  .room-row-photo .reference-photo__frame {
+    height: 240px;
+    min-height: 240px;
+    max-height: 240px;
+  }
+
+  .room-row-copy {
+    min-height: 0;
+    height: auto;
+    padding: 1.5rem;
+    border-top: 1px solid var(--line);
+    border-right: 0;
+    border-left: 0;
+  }
+
+  .cuisine-catalog {
+    gap: 2rem;
+  }
+
+  .cuisine-row {
+    grid-template-columns: 1fr;
+    column-gap: 0;
+    padding-bottom: 1.25rem;
+  }
+
+  .cuisine-row-heading {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 1.25rem;
+  }
+
+  .cuisine-row-heading p {
+    margin-bottom: 0.6rem;
+  }
+
+  .cuisine-row-body {
+    padding: 1.25rem;
+  }
+
+  .cuisine-facts div {
+    grid-template-columns: 5.25rem 1fr;
+  }
+
+  .cuisine-price {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .room-service-list {
+    grid-template-columns: 1fr;
+  }
+
+  .guide-row,
+  .guide-row:nth-child(even) {
+    grid-template-columns: 5.5rem 1fr;
+    min-height: 0;
+    padding: 1.5rem 0;
+    border-left: 0;
+  }
+
+  .seasonal-note {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .seasonal-art {
+    min-height: 230px;
+  }
+
+  .updates-section {
+    padding-top: 3.5rem;
+    padding-bottom: 4rem;
+  }
+
+  .update-group .content-list {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .update-list article {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+
+  .index-row {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1.45rem 0;
+  }
+
+  .index-copy {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+  }
+
+  .index-row h2 {
+    font-size: 1.4rem;
+  }
+
+  .index-row p,
+  .index-copy .text-link {
+    grid-column: 1;
+  }
+
+  .index-row .text-link {
+    justify-self: start;
+    margin-top: 0.35rem;
+  }
+
+  .index-copy .text-link {
+    grid-row: auto;
+  }
+
+  .reservation-band {
+    display: grid;
+    gap: 1.5rem;
+    padding: 3.5rem 1.25rem;
+  }
+
+  .reservation-band .reservation-action {
+    justify-self: start;
+  }
+
+  .page-hero {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+
+  .page-hero h1 {
+    font-size: clamp(2.5rem, 12vw, 4rem);
+  }
+
+  .page-art {
+    min-height: 230px;
+  }
+
+  .photo-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .photo-gallery > .reference-photo:only-child {
+    grid-column: auto;
+  }
+
+  .entry-section {
+    padding-top: 2rem;
+    padding-bottom: 4rem;
+  }
+
+  .entry-section > .section-heading {
+    margin-bottom: 2rem;
+  }
+
+  .content-list {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .access-details dl > div {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+
+  .inquiry-section,
+  .privacy-section {
+    padding-bottom: 5rem;
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .footer-nav {
+    justify-content: flex-start;
+    gap: 0.8rem 1rem;
+  }
+
+  .footer-inner small {
+    justify-self: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

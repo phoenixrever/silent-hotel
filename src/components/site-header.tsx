@@ -29,13 +29,13 @@ export function SiteHeader({
   const pathname = usePathname();
 
   return (
-    <header className="site-header">
-      <div className="header-inner">
-        <Link className="brand-link" href="/">
-          <span className="brand-name" translate="no">{brandName}</span>
-          <span className="brand-kind">{headerT("propertyType")}</span>
+    <header className="site-header relative z-10 border-b border-[var(--line)] bg-paper">
+      <div className="header-inner mx-auto flex items-center justify-between">
+        <Link className="brand-link grid shrink-0 gap-px no-underline" href="/">
+          <span className="brand-name font-serif leading-[1.4] tracking-[0.08em]" translate="no">{brandName}</span>
+          <span className="brand-kind text-[0.68rem] tracking-[0.08em] text-cedar">{headerT("propertyType")}</span>
         </Link>
-        <nav className="desktop-nav" aria-label={headerT("menu")}>
+        <nav className="desktop-nav flex items-center" aria-label={headerT("menu")}>
           {navigationItems.map(([label, href]) => (
             <Link
               href={href}

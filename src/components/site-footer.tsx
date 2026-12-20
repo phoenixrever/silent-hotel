@@ -11,8 +11,8 @@ export function SiteFooter({ brandName }: SiteFooterProps) {
 
   return (
     <footer className="site-footer">
-      <div className="footer-inner">
-        <Link href="/" className="footer-brand">
+      <div className="footer-inner grid items-start">
+        <Link href="/" className="footer-brand font-serif no-underline">
           <span translate="no">{brandName}</span>
         </Link>
         <nav className="footer-nav" aria-label={t("navigationLabel")}>

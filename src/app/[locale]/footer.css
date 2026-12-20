@@ -1,0 +1,31 @@
+.site-footer {
+  padding: 3rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1.5rem 3rem;
+  width: min(100% - 6rem, 1440px);
+  margin: 0 auto;
+}
+
+.footer-brand {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  text-decoration: none;
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.6rem 1.2rem;
+}
+
+.footer-inner small {
+  justify-self: end;
+  color: var(--cedar);
+}
+

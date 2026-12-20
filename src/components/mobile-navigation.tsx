@@ -27,7 +27,7 @@ export function MobileNavigation({
 
   return (
     <details
-      className="mobile-navigation"
+      className="mobile-navigation relative"
       ref={detailsRef}
       onClick={closeAfterNavigation}
     >
