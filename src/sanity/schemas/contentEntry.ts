@@ -1,4 +1,4 @@
-import { defineField, defineType } from "sanity";
+import { defineArrayMember, defineField, defineType } from "sanity";
 import { contentPageSlugs, sitePages } from "@/lib/site-pages";
 
 export const contentEntry = defineType({
@@ -38,6 +38,45 @@ export const contentEntry = defineType({
       name: "details",
       title: "Additional information",
       type: "localizedText",
+    }),
+    defineField({
+      name: "meta",
+      title: "Category label",
+      type: "localizedString",
+    }),
+    defineField({
+      name: "priceLabel",
+      title: "Price label",
+      type: "localizedString",
+    }),
+    defineField({
+      name: "price",
+      title: "Price (include currency and unit)",
+      type: "localizedString",
+    }),
+    defineField({
+      name: "specs",
+      title: "Specifications",
+      type: "array",
+      of: [
+        defineArrayMember({
+          type: "object",
+          fields: [
+            defineField({
+              name: "label",
+              title: "Label",
+              type: "localizedString",
+              validation: (rule) => rule.required(),
+            }),
+            defineField({
+              name: "value",
+              title: "Value",
+              type: "localizedString",
+              validation: (rule) => rule.required(),
+            }),
+          ],
+        }),
+      ],
     }),
     defineField({
       name: "images",

@@ -1,5 +1,5 @@
-import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { CmsImage } from "@/components/cms-image";
 import type { ContentEntry } from "@/lib/sanity";
 
 type ContentEntriesProps = {
@@ -25,10 +25,9 @@ export function ContentEntries({
         <article className="content-entry" key={entry._id}>
           {entry.imageUrl ? (
             <div className="entry-image">
-              <Image
+              <CmsImage
                 src={entry.imageUrl}
                 alt={entry.imageAlt || entry.title}
-                fill
                 sizes="(max-width: 720px) 100vw, 48vw"
               />
             </div>

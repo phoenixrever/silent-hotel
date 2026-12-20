@@ -12,6 +12,7 @@
   --paper-deep: #e8e4d8;
   --ink: #252b27;
   --pine: #30463c;
+  --pine-wash: #e0e7df;
   --cedar: #696358;
   --stone: #d8d4c9;
   --line: rgba(37, 43, 39, 0.2);
@@ -24,6 +25,7 @@
   --color-paper-deep: var(--paper-deep);
   --color-ink: var(--ink);
   --color-pine: var(--pine);
+  --color-pine-wash: var(--pine-wash);
   --color-cedar: var(--cedar);
   --color-stone: var(--stone);
   --font-serif: var(--serif);

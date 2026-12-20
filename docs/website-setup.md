@@ -26,6 +26,13 @@ Published content is queried by the active locale; drafts and missing locale
 values are not used as fallback content. Each content entry requires a Japanese,
 English, and Simplified Chinese title and description before it can be published.
 
+Room and cuisine entries are rendered in their page catalogs when published for
+the active locale; if no matching entries are available, the locale message
+files provide the existing fallback content. Entries support optional
+localized category labels, specifications, price labels, and price display
+text. Include the currency and unit in the price text. Images and alternative
+text are maintained per language.
+
 ## Reservations and public metadata
 
 Set `NEXT_PUBLIC_SITE_URL` to the canonical production origin. Set each

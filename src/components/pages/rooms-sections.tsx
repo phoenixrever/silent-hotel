@@ -1,6 +1,8 @@
+import { CmsImage } from "@/components/cms-image";
+import { ReferencePhoto } from "@/components/reference-photo";
+import { SiteIcon } from "@/components/site-icon";
 import type { AppLocale } from "@/i18n/routing";
 import type { PageFeature } from "./content-types";
-import { ReferencePhoto } from "@/components/reference-photo";
 
 type RoomsSectionProps = {
   locale: AppLocale;
@@ -9,6 +11,33 @@ type RoomsSectionProps = {
   sectionTitle: string;
   features: PageFeature[];
 };
+
+function RoomPhoto({ room, index }: { room: PageFeature; index: number }) {
+  const sizes = "(max-width: 640px) 100vw, 44vw";
+
+  if (!room.imageUrl) {
+    return (
+      <ReferencePhoto
+        className="room-row-photo"
+        kind={index === 1 ? "roomOpenAir" : "room"}
+        sizes={sizes}
+      />
+    );
+  }
+
+  return (
+    <figure className="reference-photo room-row-photo">
+      <div className="reference-photo__frame">
+        <CmsImage
+          src={room.imageUrl}
+          alt={room.imageAlt || room.title}
+          sizes={sizes}
+          className="reference-photo__image"
+        />
+      </div>
+    </figure>
+  );
+}
 
 export function RoomsSection({
   locale,
@@ -34,14 +63,18 @@ export function RoomsSection({
         }
       >
         {features.map((room, index) => (
-          <a key={room.title} href={`#room-${index + 1}`}>
-            <span>{room.meta}</span>
+          <a key={room.id ?? room.title} href={`#room-${index + 1}`}>
+            {room.meta ? <span>{room.meta}</span> : null}
             <strong>{room.title}</strong>
             {room.specs?.length ? (
               <small>
                 {room.specs[0]?.value} / {room.specs[1]?.value}
               </small>
             ) : null}
+            <SiteIcon
+              name="chevron-right"
+              className="room-index__icon"
+            />
           </a>
         ))}
       </nav>
@@ -50,17 +83,14 @@ export function RoomsSection({
           <article
             className="room-row"
             id={`room-${index + 1}`}
-            key={room.title}
+            key={room.id ?? room.title}
           >
-            <ReferencePhoto
-              className="room-row-photo"
-              kind={index === 1 ? "roomOpenAir" : "room"}
-              sizes="(max-width: 640px) 100vw, 44vw"
-            />
+            <RoomPhoto room={room} index={index} />
             <div className="room-row-copy">
-              <p className="room-meta">{room.meta}</p>
+              {room.meta ? <p className="room-meta">{room.meta}</p> : null}
               <h3>{room.title}</h3>
               <p>{room.text}</p>
+              {room.details ? <p>{room.details}</p> : null}
               {room.specs?.length ? (
                 <dl className="room-facts">
                   {room.specs.map((spec) => (
@@ -70,6 +100,12 @@ export function RoomsSection({
                     </div>
                   ))}
                 </dl>
+              ) : null}
+              {room.price ? (
+                <div className="room-price">
+                  {room.priceLabel ? <span>{room.priceLabel}</span> : null}
+                  <strong>{room.price}</strong>
+                </div>
               ) : null}
             </div>
           </article>

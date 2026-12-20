@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import { SiteIcon } from "./site-icon";
 
 type ReservationActionProps = {
   href: string | null;
@@ -28,6 +29,7 @@ export function ReservationAction({
       aria-label={`${t("reservation")} (${commonT("externalReservation")})`}
     >
       {t("reservation")}
+      <SiteIcon name="external-link" className="reservation-action__icon" />
     </a>
   );
 }

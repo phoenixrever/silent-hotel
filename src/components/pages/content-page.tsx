@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ContentEntries } from "@/components/content-entries";
+import { SiteIcon } from "@/components/site-icon";
 import {
   ReferencePhoto,
   ReferencePhotoGallery,
@@ -64,12 +65,32 @@ export async function ContentPage({ locale, slug }: ContentPageProps) {
     ]);
   const page = sitePages[slug];
   const reservationUrl = getReservationUrl(locale, settings?.reservationUrl);
-  const features =
+  const translatedFeatures =
     page.layout === "features"
       ? (t.raw("features") as PageFeature[])
       : page.layout === "rooms" || page.layout === "cuisine"
         ? (t.raw("features") as PageFeature[] | undefined) ?? []
         : [];
+  const contentFeatures = entries.map((entry) => ({
+    id: entry._id,
+    title: entry.title,
+    text: entry.description,
+    meta: entry.meta ?? "",
+    details: entry.details,
+    priceLabel: entry.priceLabel,
+    price: entry.price,
+    specs: entry.specs,
+    imageUrl: entry.imageUrl,
+    imageAlt: entry.imageAlt,
+  }));
+  const features =
+    (page.layout === "rooms" || page.layout === "cuisine") &&
+    contentFeatures.length > 0
+      ? contentFeatures
+      : translatedFeatures;
+  const hasContentFeatures =
+    (page.layout === "rooms" || page.layout === "cuisine") &&
+    contentFeatures.length > 0;
   const hasGuide =
     page.layout === "rooms" ||
     page.layout === "features" ||
@@ -119,6 +140,7 @@ export async function ContentPage({ locale, slug }: ContentPageProps) {
           description={t("description")}
           sectionTitle={sectionT("title")}
           features={features}
+          showAllItems={hasContentFeatures}
         />
       ) : null}
       {page.layout === "features" ? (
@@ -166,20 +188,30 @@ export async function ContentPage({ locale, slug }: ContentPageProps) {
           <dl>
             {settings.address ? (
               <div>
-                <dt>{contentT("location")}</dt>
+                <dt>
+                  <span className="site-icon-badge">
+                    <SiteIcon name="location" />
+                  </span>
+                  {contentT("location")}
+                </dt>
                 <dd>{settings.address}</dd>
               </div>
             ) : null}
             {settings.phone ? (
               <div>
-                <dt>{contentT("telephone")}</dt>
+                <dt>
+                  <span className="site-icon-badge">
+                    <SiteIcon name="phone" />
+                  </span>
+                  {contentT("telephone")}
+                </dt>
                 <dd>{settings.phone}</dd>
               </div>
             ) : null}
           </dl>
         </section>
       ) : null}
-      {page.showEntries ? (
+      {page.showEntries && page.layout !== "cuisine" ? (
         <section className="entry-section section-shell">
           <div className="section-heading">
             <p className="section-kicker">{sectionT("title")}</p>

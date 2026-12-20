@@ -212,6 +212,11 @@
     border-left: 0;
   }
 
+  .room-price {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
   .cuisine-catalog {
     gap: 2rem;
   }

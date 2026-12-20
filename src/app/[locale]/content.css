@@ -315,19 +315,35 @@
 }
 
 .room-index a {
+  position: relative;
   display: grid;
   min-height: 104px;
   align-content: center;
   gap: 0.35rem;
-  padding: 1.1rem 1.25rem;
+  padding: 1.1rem 3rem 1.1rem 1.25rem;
   border-right: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   text-decoration: none;
 }
 
 .room-index a:hover {
-  background: var(--paper-deep);
-  color: var(--ink);
+  background: var(--pine-wash);
+  color: var(--pine);
+}
+
+.room-index a:focus-visible {
+  background: var(--pine-wash);
+  color: var(--pine);
+}
+
+.room-index__icon {
+  position: absolute;
+  top: 50%;
+  right: 1.15rem;
+  width: 1rem;
+  height: 1rem;
+  color: var(--pine);
+  transform: translateY(-50%);
 }
 
 .room-index span {
@@ -381,7 +397,8 @@
 }
 
 .room-row-photo .reference-photo__frame {
-  height: 420px;
+  height: 100%;
+  min-height: 420px;
   width: 100%;
   max-width: 100%;
   aspect-ratio: 16 / 10;
@@ -395,7 +412,7 @@
   display: flex;
   min-width: 0;
   min-height: 420px;
-  height: 420px;
+  height: auto;
   flex-direction: column;
   justify-content: center;
   padding: clamp(1.5rem, 4vw, 3.5rem);
@@ -446,6 +463,25 @@
 .room-facts dd {
   margin: 0;
   font-size: 0.78rem;
+}
+
+.room-price {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 1.5rem;
+  color: var(--cedar);
+  font-size: 0.72rem;
+}
+
+.room-price strong {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
 }
 
 .room-service {
@@ -659,7 +695,32 @@
 }
 
 .access-details dt {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
   color: var(--cedar);
+}
+
+.site-icon-badge {
+  display: inline-grid;
+  width: 1.8rem;
+  height: 1.8rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--pine-wash);
+  color: var(--pine);
+}
+
+.site-icon-badge svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.reservation-action__icon {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex: 0 0 auto;
 }
 
 .access-details dd {

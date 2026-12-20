@@ -31,6 +31,13 @@ export type ContentEntry = {
   title: string;
   description: string;
   details?: string;
+  meta?: string;
+  priceLabel?: string;
+  price?: string;
+  specs?: Array<{
+    label: string;
+    value: string;
+  }>;
   imageUrl?: string;
   imageAlt?: string;
 };
@@ -72,6 +79,13 @@ export async function getContentEntries(
       "title": title[$locale],
       "description": description[$locale],
       "details": details[$locale],
+      "meta": meta[$locale],
+      "priceLabel": priceLabel[$locale],
+      "price": price[$locale],
+      "specs": specs[]{
+        "label": label[$locale],
+        "value": value[$locale]
+      },
       "imageUrl": images[$locale].asset->url,
       "imageAlt": images[$locale].alt[$locale]
     }`,

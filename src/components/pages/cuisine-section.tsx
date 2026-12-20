@@ -1,5 +1,6 @@
-import type { AppLocale } from "@/i18n/routing";
+import { CmsImage } from "@/components/cms-image";
 import { ReferencePhoto } from "@/components/reference-photo";
+import type { AppLocale } from "@/i18n/routing";
 import type { PageFeature } from "./content-types";
 
 type CuisineSectionProps = {
@@ -8,7 +9,41 @@ type CuisineSectionProps = {
   description: string;
   sectionTitle: string;
   features: PageFeature[];
+  showAllItems?: boolean;
 };
+
+function CuisinePhoto({
+  meal,
+  index,
+}: {
+  meal: PageFeature;
+  index: number;
+}) {
+  const sizes = "(max-width: 640px) 100vw, 28vw";
+
+  if (!meal.imageUrl) {
+    return (
+      <ReferencePhoto
+        className="cuisine-row-photo"
+        kind={index === 0 ? "cuisine" : "cuisineDetail"}
+        sizes={sizes}
+      />
+    );
+  }
+
+  return (
+    <figure className="reference-photo cuisine-row-photo">
+      <div className="reference-photo__frame">
+        <CmsImage
+          src={meal.imageUrl}
+          alt={meal.imageAlt || meal.title}
+          sizes={sizes}
+          className="reference-photo__image"
+        />
+      </div>
+    </figure>
+  );
+}
 
 export function CuisineSection({
   locale,
@@ -16,6 +51,7 @@ export function CuisineSection({
   description,
   sectionTitle,
   features,
+  showAllItems = false,
 }: CuisineSectionProps) {
   return (
     <section
@@ -29,21 +65,18 @@ export function CuisineSection({
         <h2>{locale === "ja" ? "夕と朝、ふたつの流れ" : description}</h2>
       </div>
       <div className="cuisine-list">
-        {features.slice(0, 2).map((meal, index) => (
-          <article className="cuisine-row" key={meal.title}>
+        {(showAllItems ? features : features.slice(0, 2)).map((meal, index) => (
+          <article className="cuisine-row" key={meal.id ?? meal.title}>
             <div className="cuisine-row-heading">
-              <ReferencePhoto
-                className="cuisine-row-photo"
-                kind={index === 0 ? "cuisine" : "cuisineDetail"}
-                sizes="(max-width: 640px) 100vw, 28vw"
-              />
+              <CuisinePhoto meal={meal} index={index} />
               <div>
-                <p>{meal.meta}</p>
+                {meal.meta ? <p>{meal.meta}</p> : null}
                 <h3>{meal.title}</h3>
               </div>
             </div>
             <div className="cuisine-row-body">
               <p>{meal.text}</p>
+              {meal.details ? <p>{meal.details}</p> : null}
               {meal.specs?.length ? (
                 <dl className="cuisine-facts">
                   {meal.specs.map((spec) => (
@@ -54,37 +87,12 @@ export function CuisineSection({
                   ))}
                 </dl>
               ) : null}
-              {index === 0 ? (
+              {meal.price ? (
                 <span className="cuisine-price">
-                  {locale === "ja"
-                    ? "夕食料金目安"
-                    : locale === "zh"
-                      ? "晚餐参考价格"
-                      : "Dinner reference"}
-                  <strong>
-                    {locale === "ja"
-                      ? "18,800円／人"
-                      : locale === "zh"
-                        ? "18,800日元／人"
-                        : "JPY 18,800 / person"}
-                  </strong>
+                  {meal.priceLabel ? <span>{meal.priceLabel}</span> : null}
+                  <strong>{meal.price}</strong>
                 </span>
-              ) : (
-                <span className="cuisine-price">
-                  {locale === "ja"
-                    ? "朝食料金目安"
-                    : locale === "zh"
-                      ? "早餐参考价格"
-                      : "Breakfast reference"}
-                  <strong>
-                    {locale === "ja"
-                      ? "3,800円／人"
-                      : locale === "zh"
-                        ? "3,800日元／人"
-                        : "JPY 3,800 / person"}
-                  </strong>
-                </span>
-              )}
+              ) : null}
             </div>
           </article>
         ))}
