@@ -83,10 +83,6 @@
   padding: clamp(2rem, 4vw, 4rem);
 }
 
-.feature-row:nth-child(even) .feature-row-copy {
-  background: var(--paper);
-}
-
 .feature-meta {
   display: flex;
   align-items: center;
@@ -110,7 +106,7 @@
   font-weight: 400;
 }
 
-.feature-row-copy > p:last-child {
+.feature-row-copy>p:last-child {
   max-width: 34em;
   margin: 0;
   color: var(--ink-muted);
@@ -273,7 +269,7 @@
   line-height: 1.45;
 }
 
-.cuisine-row-body > p:not(.cuisine-row-meta) {
+.cuisine-row-body>p:not(.cuisine-row-meta) {
   margin: 0 0 1.35rem;
   color: var(--ink-muted);
   line-height: 2.1;
@@ -357,7 +353,7 @@
   text-wrap: balance;
 }
 
-.bath-guide-heading h2 + p {
+.bath-guide-heading h2+p {
   max-width: 25em;
   margin: 0;
   color: var(--ink-muted);
@@ -399,7 +395,7 @@
   font-weight: 400;
 }
 
-.bath-row h3 + p {
+.bath-row h3+p {
   max-width: 38em;
   margin: 0;
   color: var(--ink-muted);
@@ -558,7 +554,7 @@
   line-height: 1.45;
 }
 
-.room-row-copy > p:not(.room-meta) {
+.room-row-copy>p:not(.room-meta) {
   margin: 0;
   color: var(--ink-muted);
   line-height: 2.1;
@@ -651,7 +647,7 @@
   border-bottom: 1px solid var(--line);
 }
 
-.room-service-list article > p {
+.room-service-list article>p {
   margin: 0 0 1rem;
   color: var(--cedar);
   font-size: 0.72rem;
@@ -664,7 +660,7 @@
   font-weight: 400;
 }
 
-.room-service-list h3 + div {
+.room-service-list h3+div {
   color: var(--ink-muted);
   font-size: 0.88rem;
   line-height: 2;
@@ -701,7 +697,7 @@
   font-weight: 400;
 }
 
-.guide-row h2 + p {
+.guide-row h2+p {
   margin: 0;
   color: var(--ink-muted);
   line-height: 2;
@@ -741,7 +737,7 @@
   gap: clamp(1.5rem, 4vw, 3.5rem);
 }
 
-.photo-gallery > .reference-photo:only-child {
+.photo-gallery>.reference-photo:only-child {
   grid-column: 1;
 }
 
@@ -755,7 +751,7 @@
   border-top: 1px solid var(--line);
 }
 
-.entry-section > .section-heading {
+.entry-section>.section-heading {
   max-width: 46rem;
   margin-bottom: 3.5rem;
 }
@@ -820,7 +816,7 @@
   border-top: 1px solid var(--line);
 }
 
-.access-details dl > div {
+.access-details dl>div {
   display: grid;
   grid-template-columns: minmax(130px, 0.4fr) 1fr;
   gap: 2rem;
@@ -877,7 +873,7 @@
   margin-bottom: 1.7rem;
 }
 
-.form-field > label {
+.form-field>label {
   font-size: 0.91rem;
 }
 
@@ -982,4 +978,3 @@
   height: 1px;
   overflow: hidden;
 }
-
