@@ -66,7 +66,7 @@
       },
       "facilities": {
         "title": "馆内设施",
-        "description": "为您介绍旅途中可能用到的馆内信息。",
+        "description": "了解旅馆内适合小憩的空间，以及让住宿更舒适的各项设施。",
         "link": "了解馆内设施"
       },
       "access": {
@@ -92,29 +92,30 @@
     },
     "rooms": {
       "title": "客房",
-      "description":"把谷地景致带入安静室内的客房。",
+      "description":"介绍以山景、庭院绿意、日式陈设与沐浴时光为主题的客房。",
       "features":[
-        {"title":"山里之室","text":"榉木柱与障子隔出的和室，庭院绿意透过窗格缓缓流入。","meta":"和室","specs":[{"label":"面积","value":"32㎡"},{"label":"人数","value":"2～4人"},{"label":"床型","value":"4组日式被褥"},{"label":"浴室","value":"带洗浴区的室内浴池"}]},
-        {"title":"茅葺之室","text":"低矮天井与小型围炉对应的房间，呈现山居往日的静谧。","meta":"和室","specs":[{"label":"面积","value":"28㎡"},{"label":"人数","value":"2～3人"},{"label":"床型","value":"3组日式被褥"},{"label":"浴室","value":"带洗浴区的室内浴池"}]},
-        {"title":"半露天之室","text":"石砌浴池置于客房一角，适合放慢晚间步调。","meta":"客房露天浴池","specs":[{"label":"面积","value":"38㎡"},{"label":"人数","value":"2～4人"},{"label":"床型","value":"4组日式被褥"},{"label":"浴室","value":"客房专用露天浴池"}]}
+        {"title":"山里之室","text":"以榉木柱与障子构成安静的和室，庭院绿意透过窗格缓缓流入。","details":"设想从缘廊眺望山脊与谷间林木。榉木柱与障子映出的柔和光线，为榻榻米空间增添静谧感。","meta":"和室","priceLabel":"住宿价格","price":"价格随季节、入住人数和方案调整","specs":[{"label":"面积","value":"32㎡"},{"label":"人数","value":"2～4人"},{"label":"床型","value":"4组日式被褥"},{"label":"浴室","value":"带洗浴区的室内浴池"}]},
+        {"title":"茅葺之室","text":"低矮天井与小型围炉营造出山居旧时光般的静谧。","details":"以低矮天井、小型围炉与榻榻米为主要意象，适合在房内静静休息，慢慢感受木与草席的质感。","meta":"和室","priceLabel":"住宿价格","price":"价格随季节、入住人数和方案调整","specs":[{"label":"面积","value":"28㎡"},{"label":"人数","value":"2～3人"},{"label":"床型","value":"3组日式被褥"},{"label":"浴室","value":"带洗浴区的室内浴池"}]},
+        {"title":"半露天之室","text":"客房一角设有石砌浴池，适合放慢晚间步调。","details":"设想配备客房专用半露天浴池，并可从窗边眺望庭院绿意。房间以自在享受沐浴时光为主题。","meta":"客房露天浴池","priceLabel":"住宿价格","price":"价格随季节、入住人数和方案调整","specs":[{"label":"面积","value":"38㎡"},{"label":"人数","value":"2～4人"},{"label":"床型","value":"4组日式被褥"},{"label":"浴室","value":"客房专用露天浴池"}]}
       ]
     },
     "cuisine": {
       "title": "餐饮",
-      "description":"以山野食材，一道一道呈现季节。",
+      "description":"介绍季节会席、早餐，以及以山野食材为灵感设计的示例菜品。",
       "features":[
-        {"title":"晚餐：熊谷会席","text":"从先附、八寸、锅物到炊合与甘味，层层展开季节。","meta":"晚餐","priceLabel":"晚餐参考价格","price":"18,800日元／人","specs":[{"label":"供应时间","value":"18:00～20:30"},{"label":"用餐场所","value":"包厢或餐厅"},{"label":"菜式","value":"前菜、八寸、锅物、烤物、炊合、米饭、汤物及甜点"}]},
-        {"title":"早餐：炉火与烧烤","text":"温泉粥、山野小碟与现烤川鱼构成清晨餐食。","meta":"早餐","priceLabel":"早餐参考价格","price":"3,800日元／人","specs":[{"label":"供应时间","value":"7:30～9:00"},{"label":"用餐场所","value":"餐厅"},{"label":"菜式","value":"温泉粥、烤鱼、山菜小菜、腌菜和味噌汤"}]},
-        {"title":"山与川的滋味","text":"根据当天收获与季节变化调整菜单。","meta":"时令食材"}
+        {"title":"晚餐：熊谷会席","text":"从时令前菜、八寸到锅物、烤物、炊合、米饭、汤物与甜点，呈现层次丰富的季节菜单。","details":"示例文案：设想将当地特产猪肉与根茎蔬菜搭配，以味噌汤底炖煮。正式发布前，请替换为确认后的产地、季节和烹调方式。","meta":"晚餐","imageKinds":["cuisine","cuisineDetail","cuisineCourse02","cuisineCourse04"],"priceLabel":"晚餐参考价格（示例）","price":"18,800日元／人","specs":[{"label":"供应时间","value":"18:00～20:30"},{"label":"用餐场所","value":"包厢或餐厅"},{"label":"菜式","value":"前菜、八寸、锅物、烤物、炊合、米饭、汤物及甜点"}]},
+        {"title":"早餐：炉火与烧烤","text":"以温泉粥为主，搭配现烤鱼与时令小菜，为清晨带来温暖的一餐。","details":"这份示例早餐由温热的粥、烤鱼和山菜小碟组成。正式发布前，请替换为确认后的菜单和食材。","meta":"早餐","priceLabel":"早餐参考价格（示例）","price":"3,800日元／人","specs":[{"label":"供应时间","value":"7:30～9:00"},{"label":"用餐场所","value":"餐厅"},{"label":"菜式","value":"温泉粥、烤鱼、山菜小菜、腌菜和味噌汤"}]},
+        {"title":"时令一品：猪肉根菜味噌锅（示例）","text":"设想以当地特产猪肉搭配根茎蔬菜，放入味噌汤底慢炖，作为山里风味的示例菜品。","details":"正式发布前，请按实际菜单更新食材产地、供应季节、菜名与做法。","meta":"时令菜品（示例）"}
       ]
     },
     "facilities": {
       "title": "馆内设施",
-      "description":"于温泉之外，也能安静度过的角落。",
+      "description":"从泡汤后的休息时光到入睡前的片刻，这里介绍旅途中可以按自己的节奏放松身心的馆内空间。",
       "features":[
-        {"title":"围炉休息室","text":"围绕柴火围炉的共享空间，适合阅读或饮茶。","meta":"室内"},
-        {"title":"汤后休息处","text":"提供地域茶饮与时令水果，为温泉时光留下余韵。","meta":"室内"},
-        {"title":"静谧庭园","text":"苔藓、石组与低矮灌木构成旅馆后的小庭。","meta":"庭园"}
+        {"title":"围炉休息室","text":"围坐炉边，听着柴火声品一杯山茶。雨天可以读书，傍晚也适合静静休息。","meta":"室内","imageKind":"facility","imageAlt":"围炉休息室意境图片"},
+        {"title":"汤后休息处","text":"备有冰麦茶、时令水果和简单点心，适合泡汤后补充水分、稍作休息。","meta":"室内","imageKind":"onsenDetail","imageAlt":"汤后休息处意境图片"},
+        {"title":"静谧庭园","text":"苔藓、石景、低矮灌木与竹构成小庭园，可从馆内回廊欣赏，也可悠闲漫步。","meta":"庭园","imageKind":"garden","imageAlt":"庭园意境图片"},
+        {"title":"旅途纪念与商店","text":"备有地方酒、当地点心和旅馆原创的汤后手巾，为旅途挑选一份纪念。","meta":"商店","imageKind":"cuisineDetail","imageAlt":"当地点心与纪念品意境图片"}
       ]
     },
     "access": {
@@ -140,7 +141,8 @@
     "empty": "暂无可显示的信息。",
     "readMore": "了解详情",
     "location": "地址",
-    "telephone": "电话"
+    "telephone": "电话",
+    "draftNotice": "以下为制作阶段的示例文案。正式发布前请替换为确认后的内容与价格。"
   },
   "inquiry": {
     "title": "联系我们",
@@ -195,12 +197,20 @@
   "photos": {
     "badge": "意境图片",
     "galleryLabel": "图片展示",
+    "zoomAction": "放大图片：{alt}",
+    "zoomGalleryAction": "放大第 {current} 张图片：{alt}",
+    "closeViewer": "关闭图片预览",
+    "previousPhoto": "上一张图片",
+    "nextPhoto": "下一张图片",
+    "photoCounter": "{current}/{total}",
     "onsenAlt": "雪景露天浴池意境图片",
     "onsenDetailAlt": "山林间露天浴池意境图片",
     "roomAlt": "榻榻米客房意境图片",
     "roomOpenAirAlt": "客房露天浴池意境图片",
     "cuisineAlt": "日式料理意境图片",
     "cuisineDetailAlt": "怀石料理意境图片",
+    "cuisineCourse02Alt": "怀石料理单品意境图片",
+    "cuisineCourse04Alt": "怀石料理单品意境图片",
     "gardenAlt": "春日日本庭园意境图片",
     "facilityAlt": "日式旅馆休息空间意境图片",
     "accessAlt": "日式木造旅馆外观意境图片"

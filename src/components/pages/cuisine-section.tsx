@@ -1,6 +1,10 @@
-import { CmsImage } from "@/components/cms-image";
-import { ReferencePhoto } from "@/components/reference-photo";
+import { PhotoViewer, type PhotoImage } from "@/components/photo-viewer";
+import {
+  getReferencePhotoSource,
+  type ReferencePhotoKind,
+} from "@/components/reference-photo";
 import type { AppLocale } from "@/i18n/routing";
+import { useTranslations } from "next-intl";
 import type { PageFeature } from "./content-types";
 
 type CuisineSectionProps = {
@@ -9,7 +13,6 @@ type CuisineSectionProps = {
   description: string;
   sectionTitle: string;
   features: PageFeature[];
-  showAllItems?: boolean;
 };
 
 function CuisinePhoto({
@@ -19,28 +22,42 @@ function CuisinePhoto({
   meal: PageFeature;
   index: number;
 }) {
-  const sizes = "(max-width: 640px) 100vw, 28vw";
-
-  if (!meal.imageUrl) {
-    return (
-      <ReferencePhoto
-        className="cuisine-row-photo"
-        kind={index === 0 ? "cuisine" : "cuisineDetail"}
-        sizes={sizes}
-      />
-    );
-  }
+  const photoT = useTranslations("photos");
+  const cmsImages: PhotoImage[] = [
+    ...(meal.imageUrl
+      ? [{ src: meal.imageUrl, alt: meal.imageAlt || meal.title }]
+      : []),
+    ...(meal.gallery ?? []).flatMap((image) =>
+      image.imageUrl
+        ? [
+            {
+              src: image.imageUrl,
+              alt: image.imageAlt || meal.title,
+            },
+          ]
+        : [],
+    ),
+  ];
+  const imageKinds: ReferencePhotoKind[] = meal.imageKinds?.length
+    ? meal.imageKinds
+    : [index === 0 ? "cuisine" : "cuisineDetail"];
+  const images =
+    cmsImages.length > 0
+      ? cmsImages
+      : imageKinds.map((kind) => ({
+          src: getReferencePhotoSource(kind),
+          alt: photoT(`${kind}Alt`),
+        }));
 
   return (
     <figure className="reference-photo cuisine-row-photo">
-      <div className="reference-photo__frame">
-        <CmsImage
-          src={meal.imageUrl}
-          alt={meal.imageAlt || meal.title}
-          sizes={sizes}
-          className="reference-photo__image"
-        />
-      </div>
+      <PhotoViewer
+        className="cuisine-image-gallery"
+        images={images}
+        mode="gallery"
+        badge={cmsImages.length === 0 ? photoT("badge") : undefined}
+        sizes="(max-width: 640px) 100vw, 28vw"
+      />
     </figure>
   );
 }
@@ -51,7 +68,6 @@ export function CuisineSection({
   description,
   sectionTitle,
   features,
-  showAllItems = false,
 }: CuisineSectionProps) {
   return (
     <section
@@ -65,7 +81,7 @@ export function CuisineSection({
         <h2>{locale === "ja" ? "夕と朝、ふたつの流れ" : description}</h2>
       </div>
       <div className="cuisine-list">
-        {(showAllItems ? features : features.slice(0, 2)).map((meal, index) => (
+        {features.map((meal, index) => (
           <article className="cuisine-row" key={meal.id ?? meal.title}>
             <div className="cuisine-row-heading">
               <CuisinePhoto meal={meal} index={index} />

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { PhotoViewer } from "@/components/photo-viewer";
 
 type CmsImageProps = {
   src: string;
@@ -14,12 +14,11 @@ export function CmsImage({
   className,
 }: CmsImageProps) {
   return (
-    <Image
-      src={src}
-      alt={alt}
-      fill
+    <PhotoViewer
+      className="cms-image__viewer"
+      imageClassName={className}
+      images={[{ src, alt }]}
       sizes={sizes}
-      className={className}
     />
   );
 }

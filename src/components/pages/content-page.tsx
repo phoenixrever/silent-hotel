@@ -82,18 +82,17 @@ export async function ContentPage({ locale, slug }: ContentPageProps) {
     specs: entry.specs,
     imageUrl: entry.imageUrl,
     imageAlt: entry.imageAlt,
+    gallery: entry.gallery,
   }));
   const features =
     (page.layout === "rooms" || page.layout === "cuisine") &&
     contentFeatures.length > 0
       ? contentFeatures
       : translatedFeatures;
-  const hasContentFeatures =
-    (page.layout === "rooms" || page.layout === "cuisine") &&
-    contentFeatures.length > 0;
+  const hasDraftCopy =
+    slug === "rooms" || slug === "cuisine" || slug === "facilities";
   const hasGuide =
     page.layout === "rooms" ||
-    page.layout === "features" ||
     page.layout === "access";
   const guide =
     locale === "ja" && hasGuide
@@ -113,6 +112,9 @@ export async function ContentPage({ locale, slug }: ContentPageProps) {
           <p className="section-kicker">{homeT("eyebrow")}</p>
           <h1>{t("title")}</h1>
           <p className="page-intro">{t("description")}</p>
+          {hasDraftCopy ? (
+            <p className="content-draft-note">{contentT("draftNotice")}</p>
+          ) : null}
         </div>
         <ReferencePhoto className="page-art" kind={page.photo} />
       </header>
@@ -140,7 +142,6 @@ export async function ContentPage({ locale, slug }: ContentPageProps) {
           description={t("description")}
           sectionTitle={sectionT("title")}
           features={features}
-          showAllItems={hasContentFeatures}
         />
       ) : null}
       {page.layout === "features" ? (
@@ -180,7 +181,7 @@ export async function ContentPage({ locale, slug }: ContentPageProps) {
         </section>
       ) : null}
       {locale === "ja" &&
-      (page.layout === "features" || page.layout === "access") ? (
+      page.layout === "access" ? (
         <PageGuideSection title={t("title")} items={guide} />
       ) : null}
       {page.layout === "access" && (settings?.address || settings?.phone) ? (
@@ -211,15 +212,13 @@ export async function ContentPage({ locale, slug }: ContentPageProps) {
           </dl>
         </section>
       ) : null}
-      {page.showEntries && page.layout !== "cuisine" ? (
+      {page.showEntries && page.layout !== "cuisine" && entries.length > 0 ? (
         <section className="entry-section section-shell">
           <div className="section-heading">
             <p className="section-kicker">{sectionT("title")}</p>
             <h2>{sectionT("description")}</h2>
           </div>
-          {entries.length > 0 ? (
-            <ContentEntries entries={entries} />
-          ) : null}
+          <ContentEntries entries={entries} />
         </section>
       ) : null}
     </main>

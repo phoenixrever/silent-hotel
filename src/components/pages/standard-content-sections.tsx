@@ -1,4 +1,5 @@
 import type { AccessDetail, PageFeature } from "./content-types";
+import { ReferencePhoto } from "@/components/reference-photo";
 
 export function FeatureSection({
   sectionTitle,
@@ -11,9 +12,19 @@ export function FeatureSection({
     <section className="feature-section section-shell" aria-label={sectionTitle}>
       {features.map((feature) => (
         <article className="feature-row" key={feature.title}>
-          <p className="feature-meta">{feature.meta}</p>
-          <h2>{feature.title}</h2>
-          <p>{feature.text}</p>
+          {feature.imageKind ? (
+            <ReferencePhoto
+              className="feature-row-photo"
+              kind={feature.imageKind}
+              alt={feature.imageAlt}
+              sizes="(max-width: 640px) 100vw, 46vw"
+            />
+          ) : null}
+          <div className="feature-row-copy">
+            <p className="feature-meta">{feature.meta}</p>
+            <h2>{feature.title}</h2>
+            <p>{feature.text}</p>
+          </div>
         </article>
       ))}
     </section>

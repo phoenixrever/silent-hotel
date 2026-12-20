@@ -27,6 +27,17 @@
   line-height: 2.1;
 }
 
+.content-draft-note {
+  max-width: 34em;
+  margin: 1.25rem 0 0;
+  padding: 0.55rem 0.8rem;
+  border-left: 2px solid var(--pine);
+  background: var(--pine-wash);
+  color: var(--pine);
+  font-size: 0.75rem;
+  line-height: 1.7;
+}
+
 .page-art {
   min-height: 300px;
 }
@@ -37,34 +48,70 @@
 
 .feature-section {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px;
+  grid-template-columns: 1fr;
+  gap: clamp(1.25rem, 2.5vw, 2rem);
   margin-bottom: clamp(4rem, 8vw, 7rem);
-  border: 1px solid var(--line);
-  background: var(--line);
 }
 
 .feature-row {
-  min-height: 300px;
-  padding: clamp(1.5rem, 3vw, 2.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: stretch;
+  min-height: 340px;
+  background: var(--paper-deep);
+}
+
+.feature-row:nth-child(even) .feature-row-photo {
+  order: 2;
+}
+
+.feature-row-photo {
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+}
+
+.feature-row-photo .reference-photo__frame {
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+.feature-row-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(2rem, 4vw, 4rem);
+}
+
+.feature-row:nth-child(even) .feature-row-copy {
   background: var(--paper);
 }
 
 .feature-meta {
-  margin: 0 0 4.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0 0 0.8rem;
   color: var(--cedar);
-  font-family: var(--serif);
-  font-size: 0.78rem;
+  font-size: 0.74rem;
+}
+
+.feature-meta::before {
+  width: 1.25rem;
+  height: 1px;
+  background: var(--pine);
+  content: "";
 }
 
 .feature-row h2 {
-  margin: 0 0 1rem;
+  margin: 0 0 0.85rem;
   font-family: var(--serif);
-  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  font-size: clamp(1.55rem, 2.3vw, 2rem);
   font-weight: 400;
 }
 
-.feature-row > p:last-child {
+.feature-row-copy > p:last-child {
+  max-width: 34em;
   margin: 0;
   color: #4a504b;
   line-height: 2;
@@ -105,7 +152,7 @@
 
 .cuisine-row-heading {
   display: grid;
-  grid-template-rows: 210px auto;
+  grid-template-rows: auto auto;
   padding: 2rem;
   border-right: 1px solid var(--line);
   background: var(--paper-deep);
@@ -115,12 +162,8 @@
   min-width: 0;
 }
 
-.cuisine-row-photo .reference-photo__frame {
+.cuisine-image-gallery {
   width: 100%;
-  max-width: 100%;
-  aspect-ratio: 4 / 3;
-  height: auto;
-  overflow: hidden;
 }
 
 .cuisine-row-heading > div {

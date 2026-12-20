@@ -1,11 +1,9 @@
-import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { PhotoViewer } from "@/components/photo-viewer";
 
 const photos = {
   onsen: {
     src: "/images/reference/onsen-winter.jpg",
-    width: 1280,
-    height: 960,
     attribution: {
       author: "Syuzo Tsushima",
       license: "CC BY 2.0",
@@ -16,8 +14,6 @@ const photos = {
   },
   room: {
     src: "/images/reference/room-ryokan.jpg",
-    width: 1280,
-    height: 960,
     attribution: {
       author: "ㇹヮィㇳ",
       license: "CC BY 2.0",
@@ -28,8 +24,6 @@ const photos = {
   },
   cuisine: {
     src: "/images/reference/cuisine-kaiseki.jpg",
-    width: 1280,
-    height: 853,
     attribution: {
       author: "663highland",
       license: "CC BY-SA 3.0",
@@ -40,8 +34,6 @@ const photos = {
   },
   onsenDetail: {
     src: "/images/reference/onsen-geto.jpg",
-    width: 1280,
-    height: 853,
     attribution: {
       author: "さかおり",
       license: "CC BY-SA 4.0",
@@ -52,23 +44,33 @@ const photos = {
   },
   roomOpenAir: {
     src: "/images/reference/room-openair.jpg",
-    width: 1280,
-    height: 853,
   },
   cuisineDetail: {
     src: "/images/reference/cuisine-hyotei.jpg",
-    width: 756,
-    height: 567,
+  },
+  cuisineCourse02: {
+    src: "/images/reference/cuisine-course-02.jpg",
+    attribution: {
+      license: "CC BY-SA 3.0",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Jisaku_Kaiseki_Ryori_02.jpg",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+    },
+  },
+  cuisineCourse04: {
+    src: "/images/reference/cuisine-course-04.jpg",
+    attribution: {
+      license: "CC BY-SA 3.0",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Jisaku_Kaiseki_Ryori_04.jpg",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+    },
   },
   garden: {
     src: "/images/reference/garden-heian.jpg",
-    width: 1280,
-    height: 851,
   },
   facility: {
     src: "/images/reference/facility-lobby.jpg",
-    width: 1280,
-    height: 961,
     attribution: {
       author: "Zairon",
       license: "CC BY-SA 4.0",
@@ -79,8 +81,6 @@ const photos = {
   },
   access: {
     src: "/images/reference/access-ninomiya.jpg",
-    width: 1280,
-    height: 857,
     attribution: {
       author: "Maarten Heerlien",
       license: "CC BY 2.0",
@@ -93,7 +93,12 @@ const photos = {
 
 export type ReferencePhotoKind = keyof typeof photos;
 
+export function getReferencePhotoSource(kind: ReferencePhotoKind) {
+  return photos[kind].src;
+}
+
 type ReferencePhotoProps = {
+  alt?: string;
   className?: string;
   kind: ReferencePhotoKind;
   priority?: boolean;
@@ -106,6 +111,7 @@ type ReferencePhotoGalleryProps = {
 };
 
 export function ReferencePhoto({
+  alt,
   className = "",
   kind,
   priority = false,
@@ -117,14 +123,13 @@ export function ReferencePhoto({
   return (
     <figure className={`reference-photo reference-photo--${kind} ${className}`}>
       <div className="reference-photo__frame">
-        <Image
-          src={photo.src}
-          alt={t(`${kind}Alt`)}
-          width={photo.width}
-          height={photo.height}
-          sizes={sizes}
+        <PhotoViewer
+          className="reference-photo__viewer"
+          imageClassName="reference-photo__image"
+          images={[{ src: photo.src, alt: alt ?? t(`${kind}Alt`) }]}
+          mode="single"
           preload={priority}
-          className="reference-photo__image"
+          sizes={sizes}
         />
         <span className="reference-photo__badge">{t("badge")}</span>
       </div>

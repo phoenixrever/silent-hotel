@@ -98,6 +98,212 @@ html[lang="en"] .hero-copy h1 {
   line-height: 1.5;
 }
 
+.reference-photo__viewer,
+.cms-image__viewer {
+  position: absolute;
+  inset: 0;
+}
+
+.photo-viewer--single {
+  position: absolute;
+  inset: 0;
+}
+
+.photo-viewer__main,
+.photo-viewer__thumbnail {
+  position: relative;
+  display: block;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: var(--paper-deep);
+  cursor: zoom-in;
+}
+
+.photo-viewer--single .photo-viewer__main {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.photo-viewer--gallery {
+  display: grid;
+  min-width: 0;
+  gap: 0.5rem;
+}
+
+.photo-viewer--gallery .photo-viewer__main {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+}
+
+.photo-viewer__thumbnails {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.photo-viewer__thumbnails--1,
+.photo-viewer__thumbnails--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.photo-viewer__thumbnail {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+}
+
+.photo-viewer__main img,
+.photo-viewer__thumbnail img {
+  object-fit: cover;
+  transition: transform 220ms ease;
+}
+
+.photo-viewer__zoom-icon {
+  position: absolute;
+  z-index: 1;
+  top: 0.7rem;
+  right: 0.7rem;
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  background: rgba(242, 239, 230, 0.95);
+  color: var(--pine);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease;
+}
+
+.photo-viewer__zoom-icon svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 1.5;
+}
+
+.photo-viewer__main:hover img,
+.photo-viewer__thumbnail:hover img {
+  transform: scale(1.025);
+}
+
+.photo-viewer__main:hover .photo-viewer__zoom-icon,
+.photo-viewer__thumbnail:hover .photo-viewer__zoom-icon,
+.photo-viewer__main:focus-visible .photo-viewer__zoom-icon,
+.photo-viewer__thumbnail:focus-visible .photo-viewer__zoom-icon {
+  opacity: 1;
+}
+
+.photo-viewer__main:focus-visible,
+.photo-viewer__thumbnail:focus-visible {
+  outline-offset: -4px;
+}
+
+.photo-viewer__remaining {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(37, 43, 39, 0.54);
+  color: var(--paper);
+  font-family: var(--serif);
+  font-size: 1.4rem;
+}
+
+.photo-lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: var(--paper);
+}
+
+.photo-lightbox::backdrop {
+  background: rgba(20, 24, 21, 0.94);
+}
+
+.photo-lightbox__panel {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  width: 100%;
+  height: 100%;
+  padding: 3rem clamp(1rem, 5vw, 4rem) 1.25rem;
+}
+
+.photo-lightbox__stage {
+  position: relative;
+  width: 100%;
+  height: min(78dvh, 900px);
+  min-height: 0;
+  margin: auto;
+  touch-action: pan-y;
+}
+
+.photo-lightbox__image {
+  object-fit: contain;
+}
+
+.photo-lightbox__close {
+  position: absolute;
+  z-index: 2;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid rgba(242, 239, 230, 0.45);
+  background: rgba(20, 24, 21, 0.72);
+  color: var(--paper);
+  cursor: pointer;
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.photo-lightbox__controls {
+  display: grid;
+  grid-template-columns: 3rem 1fr 3rem;
+  align-items: center;
+  width: min(100%, 32rem);
+  margin: 0 auto;
+  color: var(--paper);
+  text-align: center;
+}
+
+.photo-lightbox__controls button {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid rgba(242, 239, 230, 0.45);
+  background: transparent;
+  color: var(--paper);
+  cursor: pointer;
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.photo-lightbox__controls span {
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (hover: none), (max-width: 640px) {
+  .photo-viewer__zoom-icon {
+    opacity: 1;
+  }
+}
+
 .hero-art {
   align-self: center;
 }

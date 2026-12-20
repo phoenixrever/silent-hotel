@@ -30,8 +30,17 @@ Room and cuisine entries are rendered in their page catalogs when published for
 the active locale; if no matching entries are available, the locale message
 files provide the existing fallback content. Entries support optional
 localized category labels, specifications, price labels, and price display
-text. Include the currency and unit in the price text. Images and alternative
-text are maintained per language.
+text. Include the currency and unit in the price text. Cover images and
+alternative text are maintained per language. Cuisine entries can also include
+an ordered gallery of additional images; visitors can open each photo in a
+larger viewer and move between photos in the same entry.
+
+To add or edit a dish, create or update a `Website content` entry and set its
+section to `cuisine`. Add its localized title and description, then optionally
+fill in additional information, category label, price, specifications, a cover
+image, additional gallery images, and display order. Provide alternative text
+for every image in each language. Published entries appear in the cuisine page
+for each locale, and the page displays every matching menu entry.
 
 ## Reservations and public metadata
 

@@ -56,7 +56,7 @@ export const sitePages = {
     layout: "features",
     navigation: { href: "/facilities", labelKey: "facilities" },
     photo: "garden",
-    gallery: ["facility"],
+    gallery: [],
     categoryTitle: "Facilities",
     showEntries: true,
   },

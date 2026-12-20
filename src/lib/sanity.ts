@@ -40,6 +40,10 @@ export type ContentEntry = {
   }>;
   imageUrl?: string;
   imageAlt?: string;
+  gallery?: Array<{
+    imageUrl?: string;
+    imageAlt?: string;
+  }>;
 };
 
 export async function getSiteSettings(
@@ -87,7 +91,11 @@ export async function getContentEntries(
         "value": value[$locale]
       },
       "imageUrl": images[$locale].asset->url,
-      "imageAlt": images[$locale].alt[$locale]
+      "imageAlt": images[$locale].alt[$locale],
+      "gallery": gallery[]{
+        "imageUrl": @[$locale].asset->url,
+        "imageAlt": @[$locale].alt[$locale]
+      }
     }`,
     { category, locale },
     { next: { revalidate: 60 } },

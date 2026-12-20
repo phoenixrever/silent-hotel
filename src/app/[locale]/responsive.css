@@ -102,7 +102,6 @@
     line-height: 2;
   }
 
-  .feature-section,
   .access-guide {
     grid-template-columns: 1fr;
   }
@@ -120,11 +119,41 @@
   }
 
   .feature-row {
+    grid-template-columns: 1fr;
     min-height: 0;
   }
 
+  .feature-row:nth-child(even) .feature-row-photo {
+    order: 0;
+  }
+
+  .feature-row-photo {
+    height: auto;
+  }
+
+  .feature-row-photo .reference-photo__frame {
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+
+  .feature-row-copy {
+    padding: 1.25rem 1.5rem 1.5rem;
+  }
+
   .feature-meta {
-    margin-bottom: 2.5rem;
+    margin-bottom: 0.55rem;
+    font-size: 0.68rem;
+  }
+
+  .feature-row h2 {
+    margin-bottom: 0.45rem;
+    font-size: clamp(1.05rem, 4vw, 1.3rem);
+    line-height: 1.45;
+  }
+
+  .feature-row-copy > p:last-child {
+    font-size: 0.84rem;
+    line-height: 1.75;
   }
 
   .stay-flow {

@@ -84,6 +84,15 @@ export const contentEntry = defineType({
       type: "localizedImages",
     }),
     defineField({
+      name: "gallery",
+      title: "Additional cuisine photos",
+      description:
+        "Optional ordered photos displayed with the cover image in the cuisine gallery.",
+      type: "array",
+      hidden: ({ parent }) => parent?.category !== "cuisine",
+      of: [defineArrayMember({ type: "localizedImages" })],
+    }),
+    defineField({
       name: "slug",
       title: "Content identifier",
       type: "slug",

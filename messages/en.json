@@ -66,7 +66,7 @@
       },
       "facilities": {
         "title": "Facilities",
-        "description": "Find the information you need for a comfortable stay.",
+        "description": "Find places to pause and amenities that make time at the inn more comfortable.",
         "link": "Explore the facilities"
       },
       "access": {
@@ -92,29 +92,30 @@
     },
     "rooms": {
       "title": "Guest rooms",
-      "description": "Rooms that bring the valley view into a quiet interior.",
+      "description": "Explore rooms imagined around mountain views, garden greenery, Japanese interiors and time for bathing.",
       "features":[
-        {"title":"Yamazato room","text":"A calm Japanese-style room of zelkova pillars and softly filtered garden light.","meta":"Japanese-style room","specs":[{"label":"Floor area","value":"32 sqm"},{"label":"Capacity","value":"2–4 guests"},{"label":"Beds","value":"4 futon sets"},{"label":"Bath","value":"Indoor bath with washing area"}]},
-        {"title":"Kayabuki room","text":"A low-ceilinged room with a small hearth inspired by older mountain homes.","meta":"Japanese-style room","specs":[{"label":"Floor area","value":"28 sqm"},{"label":"Capacity","value":"2–3 guests"},{"label":"Beds","value":"3 futon sets"},{"label":"Bath","value":"Indoor bath with washing area"}]},
-        {"title":"Semi-open-air room","text":"A stone-lined bath tucked into a private room for unhurried evenings.","meta":"Room bath","specs":[{"label":"Floor area","value":"38 sqm"},{"label":"Capacity","value":"2–4 guests"},{"label":"Beds","value":"4 futon sets"},{"label":"Bath","value":"Private open-air bath"}]}
+        {"title":"Yamazato room","text":"A calm Japanese-style room of zelkova pillars and softly filtered garden light.","details":"Imagined with a veranda looking toward mountain ridges and the valley trees. Zelkova pillars and gentle light through shoji screens give the tatami room a quiet character.","meta":"Japanese-style room","priceLabel":"Accommodation rate","price":"Varies by season and plan","specs":[{"label":"Floor area","value":"32 sqm"},{"label":"Capacity","value":"2–4 guests"},{"label":"Beds","value":"4 futon sets"},{"label":"Bath","value":"Indoor bath with washing area"}]},
+        {"title":"Kayabuki room","text":"A low-ceilinged room with a small hearth inspired by older mountain homes.","details":"The low ceiling and small hearth set the tone, with wood and tatami at the center of the room. It is imagined as a place to slow down and spend a quiet evening indoors.","meta":"Japanese-style room","priceLabel":"Accommodation rate","price":"Varies by season and plan","specs":[{"label":"Floor area","value":"28 sqm"},{"label":"Capacity","value":"2–3 guests"},{"label":"Beds","value":"3 futon sets"},{"label":"Bath","value":"Indoor bath with washing area"}]},
+        {"title":"Semi-open-air room","text":"A stone-lined bath tucked into a private room for unhurried evenings.","details":"Imagined with a private semi-open-air bath and a view of garden greenery from the window. The room is arranged around time spent bathing at your own pace.","meta":"Room bath","priceLabel":"Accommodation rate","price":"Varies by season and plan","specs":[{"label":"Floor area","value":"38 sqm"},{"label":"Capacity","value":"2–4 guests"},{"label":"Beds","value":"4 futon sets"},{"label":"Bath","value":"Private open-air bath"}]}
       ]
     },
     "cuisine": {
       "title": "Dining",
-      "description":"Mountain ingredients served in a sequence of seasonal dishes.",
+      "description":"Explore a seasonal dinner, a considered breakfast and sample dishes inspired by mountain ingredients.",
       "features":[
-        {"title":"Dinner: Kumagai kaiseki","text":"Small appetizers, seasonal plates, a pot dish and a warming final course.","meta":"Dinner","priceLabel":"Dinner reference","price":"JPY 18,800 / person","specs":[{"label":"Service","value":"6:00–8:30 pm"},{"label":"Setting","value":"Private room or dining area"},{"label":"Menu","value":"Appetizers, sashimori, hot pot, grilled dish, simmered dish, rice, soup and dessert"}]},
-        {"title":"Breakfast: hearth and grill","text":"Rice porridge, mountain vegetables and freshly grilled river fish.","meta":"Breakfast","priceLabel":"Breakfast reference","price":"JPY 3,800 / person","specs":[{"label":"Service","value":"7:30–9:00 am"},{"label":"Setting","value":"Dining area"},{"label":"Menu","value":"Onsen porridge, grilled fish, mountain vegetable dishes, pickles and miso soup"}]},
-        {"title":"From mountain and river","text":"The menu follows the day's harvest and the changing season.","meta":"Seasonal ingredients"}
+        {"title":"Dinner: Kumagai kaiseki","text":"A seasonal progression from small appetizers and composed plates to a hot pot, grilled dishes, rice, soup and dessert.","details":"Sample copy: the hot pot is imagined with wild boar presented as a local specialty, simmered with root vegetables in miso broth. Replace the origin, season and preparation with confirmed menu details before publication.","meta":"Dinner","imageKinds":["cuisine","cuisineDetail","cuisineCourse02","cuisineCourse04"],"priceLabel":"Sample dinner price","price":"JPY 18,800 / person","specs":[{"label":"Service","value":"6:00–8:30 pm"},{"label":"Setting","value":"Private room or dining area"},{"label":"Menu","value":"Appetizers, sashimori, hot pot, grilled dish, simmered dish, rice, soup and dessert"}]},
+        {"title":"Breakfast: hearth and grill","text":"A gentle start to the day with rice porridge, small seasonal dishes and freshly grilled fish.","details":"This sample breakfast brings together warm porridge, grilled fish and small plates of mountain vegetables. Replace the dishes and ingredients with the confirmed menu before publication.","meta":"Breakfast","priceLabel":"Sample breakfast price","price":"JPY 3,800 / person","specs":[{"label":"Service","value":"7:30–9:00 am"},{"label":"Setting","value":"Dining area"},{"label":"Menu","value":"Onsen porridge, grilled fish, mountain vegetable dishes, pickles and miso soup"}]},
+        {"title":"Seasonal dish: wild boar and root vegetable miso hot pot (sample)","text":"A sample dish imagined with wild boar presented as a local specialty, simmered with root vegetables in miso broth.","details":"Replace the origin, season, dish name and preparation with confirmed menu information before publication.","meta":"Seasonal dish · sample"}
       ]
     },
     "facilities": {
       "title": "Facilities",
-      "description":"Quiet places to spend time beyond the bath.",
+      "description":"Explore places to unwind at your own pace, from the time after a bath to the quiet before bed.",
       "features":[
-        {"title":"Hearth lounge","text":"A shared lounge around a wood fire for reading or a late cup of tea.","meta":"Indoors"},
-        {"title":"After-bath room","text":"Regional tea and fruit provide a pause after bathing.","meta":"Indoors"},
-        {"title":"Small garden","text":"A moss, stone and shrub garden can be explored at a slow pace.","meta":"Garden"}
+        {"title":"Hearth lounge","text":"Take a break with mountain tea beside the sound of the fire. Settle in with a book on a rainy day or enjoy a quiet moment at dusk.","meta":"Indoors","imageKind":"facility","imageAlt":"Illustrative image of the hearth lounge"},
+        {"title":"After-bath resting area","text":"Cold barley tea, seasonal fruit and a small sweet offer a refreshing pause after bathing.","meta":"Indoors","imageKind":"onsenDetail","imageAlt":"Illustrative image of the post-bath resting area"},
+        {"title":"Quiet garden","text":"Moss, stone, low shrubs and bamboo shape a small garden, with a corridor for a slow stroll.","meta":"Garden","imageKind":"garden","imageAlt":"Illustrative image of the garden"},
+        {"title":"Shop and keepsakes","text":"Browse local sake, regional sweets and an original post-bath hand towel to remember your stay.","meta":"Shop","imageKind":"cuisineDetail","imageAlt":"Illustrative image of local treats and keepsakes"}
       ]
     },
     "access": {
@@ -140,7 +141,8 @@
     "empty": "There is no information to display at this time.",
     "readMore": "Read more",
     "location": "Location",
-    "telephone": "Telephone"
+    "telephone": "Telephone",
+    "draftNotice": "Sample copy for the design stage. Replace it with confirmed details and prices before publication."
   },
   "inquiry": {
     "title": "Contact",
@@ -195,12 +197,20 @@
   "photos": {
     "badge": "Illustrative image",
     "galleryLabel": "Photo gallery",
+    "zoomAction": "Enlarge photo: {alt}",
+    "zoomGalleryAction": "Enlarge photo {current}: {alt}",
+    "closeViewer": "Close photo viewer",
+    "previousPhoto": "Previous photo",
+    "nextPhoto": "Next photo",
+    "photoCounter": "{current} of {total}",
     "onsenAlt": "Illustrative image of a snowy outdoor bath",
     "onsenDetailAlt": "Illustrative image of an open-air bath in a wooded setting",
     "roomAlt": "Illustrative image of a tatami room",
     "roomOpenAirAlt": "Illustrative image of a guest-room open-air bath",
     "cuisineAlt": "Illustrative image of Japanese cuisine",
     "cuisineDetailAlt": "Illustrative image of a kaiseki meal",
+    "cuisineCourse02Alt": "Illustrative image of a kaiseki course dish",
+    "cuisineCourse04Alt": "Illustrative image of a kaiseki course dish",
     "gardenAlt": "Illustrative image of a Japanese garden in spring",
     "facilityAlt": "Illustrative image of a ryokan lounge",
     "accessAlt": "Illustrative image of a traditional inn exterior"
